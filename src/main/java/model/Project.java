@@ -1,0 +1,73 @@
+package model;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Et projekt – toppen af hierarkiet Projekt → Delprojekt → Opgave → Delopgave.
+ * Samlede timer gemmes ikke i databasen, men beregnes ud fra delprojekterne (3. normalform).
+ */
+public class Project {
+
+    private int projectId;
+    private String name;
+    private String description;
+    private LocalDate startDate;
+    private LocalDate deadline;
+    private Integer managerId; // projektleder; null hvis ingen
+    private List<SubProject> subProjects = new ArrayList<>();
+
+    public Project() {
+    }
+
+    public Project(int projectId, String name, String description,
+                   LocalDate startDate, LocalDate deadline, Integer managerId) {
+        this.projectId = projectId;
+        this.name = name;
+        this.description = description;
+        this.startDate = startDate;
+        this.deadline = deadline;
+        this.managerId = managerId;
+    }
+
+    /** Samlede estimerede timer for hele projektet. */
+    public double getTotalHours() {
+        return subProjects.stream().mapToDouble(SubProject::getTotalHours).sum();
+    }
+
+    /** Timer der mangler at blive lavet. */
+    public double getRemainingHours() {
+        return subProjects.stream().mapToDouble(SubProject::getRemainingHours).sum();
+    }
+
+    /** Hvor stor en del af timerne der er færdige, i procent (0-100). */
+    public int getProgressPercent() {
+        double total = getTotalHours();
+        if (total == 0) {
+            return 0;
+        }
+        return (int) Math.round((total - getRemainingHours()) / total * 100);
+    }
+
+    public int getProjectId() { return projectId; }
+    public void setProjectId(int projectId) { this.projectId = projectId; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public LocalDate getStartDate() { return startDate; }
+    public void setStartDate(LocalDate startDate) { this.startDate = startDate; }
+
+    public LocalDate getDeadline() { return deadline; }
+    public void setDeadline(LocalDate deadline) { this.deadline = deadline; }
+
+    public Integer getManagerId() { return managerId; }
+    public void setManagerId(Integer managerId) { this.managerId = managerId; }
+
+    public List<SubProject> getSubProjects() { return subProjects; }
+    public void setSubProjects(List<SubProject> subProjects) { this.subProjects = subProjects; }
+}
