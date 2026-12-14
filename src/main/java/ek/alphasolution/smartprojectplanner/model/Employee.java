@@ -13,6 +13,7 @@ public class Employee {
     private String email;
     private String password;
     private Role role;
+    private double dailyCapacity = 7.4; // timer pr. arbejdsdag (37 timer / 5 dage)
     private List<Skill> skills = new ArrayList<>();
 
     public Employee() {
@@ -34,6 +35,7 @@ public class Employee {
         return role == Role.PROJECT_MANAGER;
     }
 
+
     public int getEmployeeId() { return employeeId; }
     public void setEmployeeId(int employeeId) { this.employeeId = employeeId; }
 
@@ -48,6 +50,9 @@ public class Employee {
 
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }
+
+    public double getDailyCapacity() { return dailyCapacity; }
+    public void setDailyCapacity(double dailyCapacity) { this.dailyCapacity = dailyCapacity; }
 
     public List<Skill> getSkills() { return skills; }
     public void setSkills(List<Skill> skills) { this.skills = skills; }
