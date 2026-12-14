@@ -1,4 +1,4 @@
-package model;
+package ek.alphasolution.smartprojectplanner.model;
 
 /**
  * Status på opgaver og delopgaver. Svarer til ENUM-kolonnen status i task og subtask.
