@@ -1,4 +1,4 @@
-package model;
+package ek.alphasolution.smartprojectplanner.model;
 
 import java.time.LocalDate;
 
