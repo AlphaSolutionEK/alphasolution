@@ -8,7 +8,7 @@ import ek.alphasolution.smartprojectplanner.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+//
 /**
  * Forretningslogik for projekter. Samler projekterne med deres delprojekter,
  * opgaver og delopgaver, så timerne kan beregnes i model-klasserne.

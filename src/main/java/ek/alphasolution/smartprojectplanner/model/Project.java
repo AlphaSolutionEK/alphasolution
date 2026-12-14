@@ -9,7 +9,7 @@ import java.util.List;
  * Samlede timer gemmes ikke i databasen, men beregnes ud fra delprojekterne (3. normalform).
  */
 public class Project {
-
+//
     private int projectId;
     private String name;
     private String description;

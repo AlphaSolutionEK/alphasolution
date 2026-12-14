@@ -1,5 +1,5 @@
 package ek.alphasolution.smartprojectplanner.model;
-
+//
 /**
  * En medarbejder tildelt en opgave med et antal timer.
  * Svarer til tabellen assignment. En opgave kan have flere medarbejdere.

@@ -1,5 +1,5 @@
 package ek.alphasolution.smartprojectplanner.model;
-
+//
 /**
  * Status på opgaver og delopgaver. Svarer til kolonnen status i databasen (NOT_STARTED, IN_PROGRESS, COMPLETED).
  */
