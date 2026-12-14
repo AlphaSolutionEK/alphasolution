@@ -9,13 +9,12 @@ import java.util.List;
  * Samlede timer gemmes ikke i databasen, men beregnes ud fra delprojekterne (3. normalform).
  */
 public class Project {
-//
+
     private int projectId;
     private String name;
     private String description;
     private LocalDate startDate;
-    private LocalDate endDate;
-    private Status status = Status.NOT_STARTED;
+    private LocalDate deadline;
     private Integer managerId; // projektleder; null hvis ingen
     private List<SubProject> subProjects = new ArrayList<>();
 
@@ -23,13 +22,12 @@ public class Project {
     }
 
     public Project(int projectId, String name, String description,
-                   LocalDate startDate, LocalDate endDate, Status status, Integer managerId) {
+                   LocalDate startDate, LocalDate deadline, Integer managerId) {
         this.projectId = projectId;
         this.name = name;
         this.description = description;
         this.startDate = startDate;
-        this.endDate = endDate;
-        this.status = status;
+        this.deadline = deadline;
         this.managerId = managerId;
     }
 
@@ -64,11 +62,8 @@ public class Project {
     public LocalDate getStartDate() { return startDate; }
     public void setStartDate(LocalDate startDate) { this.startDate = startDate; }
 
-    public LocalDate getEndDate() { return endDate; }
-    public void setEndDate(LocalDate endDate) { this.endDate = endDate; }
-
-    public Status getStatus() { return status; }
-    public void setStatus(Status status) { this.status = status; }
+    public LocalDate getDeadline() { return deadline; }
+    public void setDeadline(LocalDate deadline) { this.deadline = deadline; }
 
     public Integer getManagerId() { return managerId; }
     public void setManagerId(Integer managerId) { this.managerId = managerId; }
