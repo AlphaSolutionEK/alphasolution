@@ -3,7 +3,7 @@ package ek.alphasolution.smartprojectplanner.model;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-//
+
 /**
  * En opgave under et delprojekt.
  * Har opgaven delopgaver, er dens timer summen af dem.
@@ -57,7 +57,7 @@ public class Task {
         if (hasSubTasks()) {
             return subTasks.stream().mapToDouble(SubTask::getRemainingHours).sum();
         }
-        return status == Status.COMPLETED ? 0 : getTotalHours();
+        return status == Status.DONE ? 0 : getTotalHours();
     }
 
     public int getTaskId() { return taskId; }
