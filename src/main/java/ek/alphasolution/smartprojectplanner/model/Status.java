@@ -1,12 +1,12 @@
 package ek.alphasolution.smartprojectplanner.model;
 
 /**
- * Status på opgaver og delopgaver. Svarer til ENUM-kolonnen status i task og subtask.
+ * Status på opgaver og delopgaver. Svarer til kolonnen status i databasen (NOT_STARTED, IN_PROGRESS, COMPLETED).
  */
 public enum Status {
     NOT_STARTED("Ikke startet"),
     IN_PROGRESS("I gang"),
-    DONE("Færdig");
+    COMPLETED("Færdig");
 
     private final String displayName;
 

@@ -57,7 +57,7 @@ public class Task {
         if (hasSubTasks()) {
             return subTasks.stream().mapToDouble(SubTask::getRemainingHours).sum();
         }
-        return status == Status.DONE ? 0 : getTotalHours();
+        return status == Status.COMPLETED ? 0 : getTotalHours();
     }
 
     public int getTaskId() { return taskId; }
