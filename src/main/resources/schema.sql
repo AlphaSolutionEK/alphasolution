@@ -1,3 +1,36 @@
+-- Smart Project Planner - oprettelse af database
+-- Tabellerne slettes i omvendt rækkefølge, så fremmednøglerne ikke blokerer.
+DROP TABLE IF EXISTS subtask;
+DROP TABLE IF EXISTS task;
+DROP TABLE IF EXISTS subproject;
+DROP TABLE IF EXISTS project;
+
+CREATE TABLE project (
+                         id INT AUTO_INCREMENT PRIMARY KEY,
+                         name VARCHAR(100) NOT NULL,
+                         description TEXT,
+                         start_date DATE NOT NULL,
+                         end_date DATE NOT NULL,
+                         status VARCHAR(20) NOT NULL DEFAULT 'NOT_STARTED',
+
+                         CHECK (end_date >= start_date),
+                         CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'))
+);
+
+CREATE TABLE subproject (
+                            id INT AUTO_INCREMENT PRIMARY KEY,
+                            project_id INT NOT NULL,
+                            name VARCHAR(100) NOT NULL,
+                            description TEXT,
+                            start_date DATE NOT NULL,
+                            end_date DATE NOT NULL,
+
+                            FOREIGN KEY (project_id) REFERENCES project(id)
+                                ON DELETE CASCADE,
+
+                            CHECK (end_date >= start_date)
+);
+
 CREATE TABLE task (
                       id INT AUTO_INCREMENT PRIMARY KEY,
                       subproject_id INT NOT NULL,
@@ -14,4 +47,18 @@ CREATE TABLE task (
                       CHECK (estimated_hours >= 0),
                       CHECK (end_date >= start_date),
                       CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'))
+);
+
+CREATE TABLE subtask (
+                         id INT AUTO_INCREMENT PRIMARY KEY,
+                         task_id INT NOT NULL,
+                         name VARCHAR(100) NOT NULL,
+                         estimated_hours DECIMAL(8,2) NOT NULL,
+                         status VARCHAR(20) NOT NULL DEFAULT 'NOT_STARTED',
+
+                         FOREIGN KEY (task_id) REFERENCES task(id)
+                             ON DELETE CASCADE,
+
+                         CHECK (estimated_hours >= 0),
+                         CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'))
 );
