@@ -1,4 +1,4 @@
-package controller;
+package ek.alphasolution.smartprojectplanner.controller;
 //
 public class Controller {
 }

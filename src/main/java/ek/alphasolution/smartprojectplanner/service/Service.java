@@ -1,4 +1,4 @@
-package service;
+package ek.alphasolution.smartprojectplanner.service;
 //
 public class Service {
 }
