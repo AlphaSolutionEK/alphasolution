@@ -1,4 +1,4 @@
-package model;
+package ek.alphasolution.smartprojectplanner.model;
 
 /**
  * En kompetence, fx Backend, Frontend eller Test.

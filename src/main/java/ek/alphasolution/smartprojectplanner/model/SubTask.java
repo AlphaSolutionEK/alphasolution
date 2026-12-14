@@ -1,4 +1,4 @@
-package model;
+package ek.alphasolution.smartprojectplanner.model;
 
 import java.time.LocalDate;
 
@@ -33,7 +33,7 @@ public class SubTask {
 
     /** Timer der mangler: 0 hvis delopgaven er færdig. */
     public double getRemainingHours() {
-        return status == Status.DONE ? 0 : estimatedHours;
+        return status == Status.COMPLETED ? 0 : estimatedHours;
     }
 
     public int getSubTaskId() { return subTaskId; }

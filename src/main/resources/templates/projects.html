@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Projekter – Smart Project Planner</title>
+</head>
+<body>
+<h1>Projekter</h1>
+
+<p th:if="${#lists.isEmpty(projects)}">Der er ingen projekter endnu.</p>
+
+<table th:unless="${#lists.isEmpty(projects)}">
+    <thead>
+    <tr>
+        <th>Navn</th>
+        <th>Start</th>
+        <th>Slut</th>
+        <th>Status</th>
+        <th>Timer i alt</th>
+        <th>Timer tilbage</th>
+        <th>Færdig</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="project : ${projects}">
+        <td th:text="${project.name}">Webshop</td>
+        <td th:text="${project.startDate}">2026-12-01</td>
+        <td th:text="${project.endDate}">2026-12-16</td>
+        <td th:text="${project.status.displayName}">I gang</td>
+        <td th:text="${project.totalHours}">38</td>
+        <td th:text="${project.remainingHours}">30</td>
+        <td th:text="${project.progressPercent} + ' %'">21 %</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

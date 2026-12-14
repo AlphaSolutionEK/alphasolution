@@ -1,4 +1,4 @@
-package model;
+package ek.alphasolution.smartprojectplanner.model;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +13,7 @@ public class Employee {
     private String email;
     private String password;
     private Role role;
+    private double dailyCapacity; // timer om dagen, fx 7.4
     private List<Skill> skills = new ArrayList<>();
 
     public Employee() {
@@ -48,6 +49,9 @@ public class Employee {
 
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }
+
+    public double getDailyCapacity() { return dailyCapacity; }
+    public void setDailyCapacity(double dailyCapacity) { this.dailyCapacity = dailyCapacity; }
 
     public List<Skill> getSkills() { return skills; }
     public void setSkills(List<Skill> skills) { this.skills = skills; }
