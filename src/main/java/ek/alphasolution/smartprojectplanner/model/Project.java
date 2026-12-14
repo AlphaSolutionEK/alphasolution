@@ -15,10 +15,17 @@ public class Project {
     private String description;
     private LocalDate startDate;
     private LocalDate deadline;
+    private Status status = Status.NOT_STARTED;
     private Integer managerId; // projektleder; null hvis ingen
     private List<SubProject> subProjects = new ArrayList<>();
 
     public Project() {
+    }
+    /** Konstruktør med status (bruges af ProjectRepository). */
+    public Project(int projectId, String name, String description,
+                   LocalDate startDate, LocalDate endDate, Status status, Integer managerId) {
+        this(projectId, name, description, startDate, endDate, managerId);
+        this.status = status;
     }
 
     public Project(int projectId, String name, String description,
@@ -70,4 +77,10 @@ public class Project {
 
     public List<SubProject> getSubProjects() { return subProjects; }
     public void setSubProjects(List<SubProject> subProjects) { this.subProjects = subProjects; }
+    /** Slutdato = projektets deadline (samme felt, to navne). */
+    public LocalDate getEndDate() { return deadline; }
+    public void setEndDate(LocalDate endDate) { this.deadline = endDate; }
+
+    public Status getStatus() { return status; }
+    public void setStatus(Status status) { this.status = status; }
 }
