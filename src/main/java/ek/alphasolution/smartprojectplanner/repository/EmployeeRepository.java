@@ -12,7 +12,7 @@ import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.List;
 import java.util.Optional;
-
+//
 /**
  * Henter og gemmer medarbejdere og deres kompetencer i databasen.
  */

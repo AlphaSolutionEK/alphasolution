@@ -4,7 +4,7 @@ import ek.alphasolution.smartprojectplanner.service.ProjectService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-
+//
 /**
  * Håndterer siderne for projekter.
  */

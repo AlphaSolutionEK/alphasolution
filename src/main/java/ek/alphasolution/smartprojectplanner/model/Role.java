@@ -1,5 +1,5 @@
 package ek.alphasolution.smartprojectplanner.model;
-
+//
 /**
  * Brugertyper i systemet. Svarer til ENUM-kolonnen employee.role i databasen.
  */

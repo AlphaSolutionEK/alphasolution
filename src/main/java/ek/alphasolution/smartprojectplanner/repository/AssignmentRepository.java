@@ -1,12 +1,12 @@
 package ek.alphasolution.smartprojectplanner.repository;
-
+//
 import ek.alphasolution.smartprojectplanner.model.Assignment;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-
+//
 /**
  * Henter og gemmer tildelinger af medarbejdere til opgaver (tabellen assignment).
  */
