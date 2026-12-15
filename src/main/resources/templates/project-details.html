@@ -44,7 +44,12 @@
             <td th:text="${task.name}">Login System</td>
             <td th:text="${task.startDate}">2026-12-01</td>
             <td th:text="${task.endDate}">2026-12-05</td>
-            <td th:text="${task.totalHours}">10</td>
+            <td>
+                <span th:text="${task.totalHours}">10</span>
+                <!-- Har opgaven delopgaver, er timerne summen af dem (ikke opgavens eget estimat) -->
+                <br th:if="${task.hasSubTasks()}">
+                <small th:if="${task.hasSubTasks()}">(sum af delopgaver)</small>
+            </td>
             <td th:text="${task.status.displayName}">I gang</td>
             <td>
                 <ul th:unless="${#lists.isEmpty(task.subTasks)}">
