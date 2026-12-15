@@ -1,4 +1,7 @@
---gg--g
+-- Smart Project Planner - testdata
+-- Rækkefølgen er vigtig: forældre (project) skal indsættes før børn (subproject osv.).
+-- OBS: Kommentarer i SQL skrives med -- (ikke //).
+
 INSERT INTO project (id, name, description, start_date, end_date, status)
 VALUES
     (1, 'Webshop', 'Udvikling af en ny webshop', '2026-12-01', '2026-12-16', 'IN_PROGRESS'),
