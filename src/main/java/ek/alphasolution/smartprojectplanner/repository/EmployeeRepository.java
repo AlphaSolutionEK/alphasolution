@@ -4,14 +4,9 @@ import ek.alphasolution.smartprojectplanner.model.Employee;
 import ek.alphasolution.smartprojectplanner.model.Skill;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
-import java.sql.PreparedStatement;
-import java.sql.Statement;
 import java.util.List;
-import java.util.Optional;
 //
 /**
  * Henter og gemmer medarbejdere og deres kompetencer i databasen.
@@ -25,6 +20,7 @@ public class EmployeeRepository {
         this.jdbc = jdbc;
     }
 
+    // Laver én række fra employee-tabellen om til et Employee-objekt.
     private final RowMapper<Employee> employeeMapper = (rs, rowNum) -> {
         Employee employee = new Employee();
         employee.setEmployeeId(rs.getInt("id"));
@@ -34,62 +30,70 @@ public class EmployeeRepository {
         return employee;
     };
 
+    // Laver én række fra skill-tabellen om til et Skill-objekt.
     private final RowMapper<Skill> skillMapper = (rs, rowNum) -> new Skill(
             rs.getInt("id"),
             rs.getString("name"));
 
+    /** Alle medarbejdere, hver med deres kompetencer. */
     public List<Employee> findAll() {
-        List<Employee> employees = jdbc.query("SELECT * FROM employee ORDER BY name", employeeMapper);
-        employees.forEach(e -> e.setSkills(findSkillsByEmployeeId(e.getEmployeeId())));
+        String sql = "SELECT * FROM employee ORDER BY name";
+        List<Employee> employees = jdbc.query(sql, employeeMapper);
+        for (Employee employee : employees) {
+            employee.setSkills(findSkillsByEmployeeId(employee.getEmployeeId()));
+        }
         return employees;
     }
 
-    public Optional<Employee> findById(int id) {
-        Optional<Employee> employee = jdbc.query("SELECT * FROM employee WHERE id = ?", employeeMapper, id)
-                .stream().findFirst();
-        employee.ifPresent(e -> e.setSkills(findSkillsByEmployeeId(id)));
+    /** Returnerer medarbejderen med kompetencer, eller null hvis den ikke findes. */
+    public Employee findById(int id) {
+        String sql = "SELECT * FROM employee WHERE id = ?";
+        List<Employee> employees = jdbc.query(sql, employeeMapper, id);
+        if (employees.isEmpty()) {
+            return null;
+        }
+        Employee employee = employees.get(0);
+        employee.setSkills(findSkillsByEmployeeId(id));
         return employee;
     }
 
-    public int save(Employee employee) {
+    public void save(Employee employee) {
         String sql = "INSERT INTO employee (name, email, daily_capacity) VALUES (?, ?, ?)";
-        KeyHolder keyHolder = new GeneratedKeyHolder();
-        jdbc.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, employee.getName());
-            ps.setString(2, employee.getEmail());
-            ps.setDouble(3, employee.getDailyCapacity());
-            return ps;
-        }, keyHolder);
-        return keyHolder.getKey().intValue();
+        jdbc.update(sql, employee.getName(), employee.getEmail(), employee.getDailyCapacity());
     }
 
     public void update(Employee employee) {
-        jdbc.update("UPDATE employee SET name = ?, email = ?, daily_capacity = ? WHERE id = ?",
-                employee.getName(), employee.getEmail(), employee.getDailyCapacity(), employee.getEmployeeId());
+        String sql = "UPDATE employee SET name = ?, email = ?, daily_capacity = ? WHERE id = ?";
+        jdbc.update(sql, employee.getName(), employee.getEmail(), employee.getDailyCapacity(), employee.getEmployeeId());
     }
 
     public void deleteById(int id) {
-        jdbc.update("DELETE FROM employee WHERE id = ?", id);
+        String sql = "DELETE FROM employee WHERE id = ?";
+        jdbc.update(sql, id);
     }
 
     // ---------- Kompetencer ----------
 
     public List<Skill> findAllSkills() {
-        return jdbc.query("SELECT * FROM skill ORDER BY name", skillMapper);
+        String sql = "SELECT * FROM skill ORDER BY name";
+        return jdbc.query(sql, skillMapper);
     }
 
+    /** Kompetencerne for én medarbejder. JOIN går gennem koblingstabellen employee_skill. */
     public List<Skill> findSkillsByEmployeeId(int employeeId) {
-        String sql = "SELECT s.* FROM skill s JOIN employee_skill es ON s.id = es.skill_id " +
-                "WHERE es.employee_id = ? ORDER BY s.name";
+        String sql = "SELECT skill.* FROM skill " +
+                "JOIN employee_skill ON skill.id = employee_skill.skill_id " +
+                "WHERE employee_skill.employee_id = ? ORDER BY skill.name";
         return jdbc.query(sql, skillMapper, employeeId);
     }
 
     public void addSkill(int employeeId, int skillId) {
-        jdbc.update("INSERT IGNORE INTO employee_skill (employee_id, skill_id) VALUES (?, ?)", employeeId, skillId);
+        String sql = "INSERT INTO employee_skill (employee_id, skill_id) VALUES (?, ?)";
+        jdbc.update(sql, employeeId, skillId);
     }
 
     public void removeSkill(int employeeId, int skillId) {
-        jdbc.update("DELETE FROM employee_skill WHERE employee_id = ? AND skill_id = ?", employeeId, skillId);
+        String sql = "DELETE FROM employee_skill WHERE employee_id = ? AND skill_id = ?";
+        jdbc.update(sql, employeeId, skillId);
     }
 }
