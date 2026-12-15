@@ -63,4 +63,11 @@ public class ProjectController {
         }
         return "redirect:/projects/" + projectId;
     }
+
+    /** US 7: Slet projektet. Delprojekter, opgaver og delopgaver slettes med (ON DELETE CASCADE). */
+    @PostMapping("/projects/{projectId}/delete")
+    public String deleteProject(@PathVariable int projectId) {
+        projectService.deleteProject(projectId);
+        return "redirect:/";
+    }
 }
