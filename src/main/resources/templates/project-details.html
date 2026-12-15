@@ -105,6 +105,7 @@
                 <a th:href="@{/tasks/{id}/subtasks/new(id=${task.taskId})}">+ Tilføj delopgave</a>
             </td>
             <td>
+                <a th:href="@{/tasks/{id}/assignments(id=${task.taskId})}">Medarbejdere</a>
                 <a th:href="@{/tasks/{id}/edit(id=${task.taskId})}">Rediger</a>
                 <form th:action="@{/tasks/{id}/delete(id=${task.taskId})}" method="post" style="display: inline;"
                       onsubmit="return confirm('Er du sikker? Opgaven og dens delopgaver bliver slettet.');">
