@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * Håndterer siderne for opgaver og delopgaver.
@@ -64,6 +65,40 @@ public class TaskController {
         // Vi skal kende projektet, før opgaven slettes, så vi kan gå tilbage til det
         int projectId = findProjectId(taskService.getTask(taskId).getSubProjectId());
         taskService.deleteTask(taskId);
+        return "redirect:/projects/" + projectId;
+    }
+
+    /** US 5: Vis formularen til en ny delopgave under opgaven. */
+    @GetMapping("/tasks/{taskId}/subtasks/new")
+    public String showCreateSubTaskForm(@PathVariable int taskId, Model model) {
+        Task task = taskService.getTask(taskId);
+        model.addAttribute("task", task);
+        model.addAttribute("projectId", findProjectId(task.getSubProjectId()));
+        return "subtask-form";
+    }
+
+    /** US 5: Gem den nye delopgave. */
+    @PostMapping("/tasks/{taskId}/subtasks/new")
+    public String createSubTask(@PathVariable int taskId, @RequestParam String name,
+                                @RequestParam double estimatedHours, Model model) {
+        Task task = taskService.getTask(taskId);
+        int projectId = findProjectId(task.getSubProjectId());
+        try {
+            taskService.addSubTask(taskId, name, estimatedHours);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("task", task);
+            model.addAttribute("projectId", projectId);
+            model.addAttribute("error", e.getMessage());
+            return "subtask-form";
+        }
+        return "redirect:/projects/" + projectId;
+    }
+
+    /** US 7: Slet en delopgave. */
+    @PostMapping("/tasks/{taskId}/subtasks/{subTaskId}/delete")
+    public String deleteSubTask(@PathVariable int taskId, @PathVariable int subTaskId) {
+        int projectId = findProjectId(taskService.getTask(taskId).getSubProjectId());
+        taskService.deleteSubTask(subTaskId);
         return "redirect:/projects/" + projectId;
     }
 
