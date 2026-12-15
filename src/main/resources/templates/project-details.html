@@ -95,6 +95,7 @@
                             </select>
                             <button type="submit">Gem</button>
                         </form>
+                        <a th:href="@{/tasks/{taskId}/subtasks/{id}/edit(taskId=${task.taskId}, id=${subTask.subTaskId})}">Rediger</a>
                         <form th:action="@{/tasks/{taskId}/subtasks/{id}/delete(taskId=${task.taskId}, id=${subTask.subTaskId})}"
                               method="post" style="display: inline;"
                               onsubmit="return confirm('Er du sikker på, at du vil slette delopgaven?');">
