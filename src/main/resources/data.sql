@@ -1,4 +1,4 @@
-//INSERT INTO project (id, name, description, start_date, end_date, status)
+INSERT INTO project (id, name, description, start_date, end_date, status)
 VALUES
     (1, 'Webshop', 'Udvikling af en ny webshop', '2026-12-01', '2026-12-16', 'IN_PROGRESS'),
     (2, 'Booking System', 'Udvikling af et bookingsystem', '2026-12-01', '2026-12-16', 'NOT_STARTED');
