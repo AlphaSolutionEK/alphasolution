@@ -77,6 +77,15 @@ public class TaskController {
         return "redirect:/projects/" + projectId;
     }
 
+    /** US 15: Skift status på en delopgave. */
+    @PostMapping("/tasks/{taskId}/subtasks/{subTaskId}/status")
+    public String updateSubTaskStatus(@PathVariable int taskId, @PathVariable int subTaskId,
+                                      @RequestParam Status status) {
+        int projectId = findProjectId(taskService.getTask(taskId).getSubProjectId());
+        taskService.updateSubTaskStatus(subTaskId, status);
+        return "redirect:/projects/" + projectId;
+    }
+
     /** US 5: Vis formularen til en ny delopgave under opgaven. */
     @GetMapping("/tasks/{taskId}/subtasks/new")
     public String showCreateSubTaskForm(@PathVariable int taskId, Model model) {
