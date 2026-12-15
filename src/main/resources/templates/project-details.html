@@ -23,12 +23,21 @@
     </form>
 </div>
 
+<p><a th:href="@{/projects/{id}/subprojects/new(id=${project.projectId})}">+ Tilføj delprojekt</a></p>
+
 <p th:if="${#lists.isEmpty(project.subProjects)}">Projektet har ingen delprojekter endnu.</p>
 
 <!-- Ét afsnit for hvert delprojekt, med en tabel over dets opgaver -->
 <div th:each="subProject : ${project.subProjects}">
     <h2 th:text="${subProject.name} + ' (' + ${subProject.totalHours} + ' timer)'">Backend (26 timer)</h2>
     <p th:text="${subProject.startDate} + ' til ' + ${subProject.endDate}">2026-12-01 til 2026-12-10</p>
+    <div>
+        <a th:href="@{/subprojects/{id}/edit(id=${subProject.subProjectId})}">Rediger delprojekt</a>
+        <form th:action="@{/subprojects/{id}/delete(id=${subProject.subProjectId})}" method="post" style="display: inline;"
+              onsubmit="return confirm('Er du sikker? Delprojektet og alle dets opgaver bliver slettet.');">
+            <button type="submit">Slet delprojekt</button>
+        </form>
+    </div>
 
     <p th:if="${#lists.isEmpty(subProject.tasks)}">Ingen opgaver endnu.</p>
 

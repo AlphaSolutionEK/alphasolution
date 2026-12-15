@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Delprojekt – Smart Project Planner</title>
+</head>
+<body>
+<!-- Samme formular bruges til at oprette (id = 0) og redigere (id > 0) -->
+<h1 th:text="${subProject.subProjectId == 0} ? 'Opret delprojekt' : 'Rediger delprojekt'">Opret delprojekt</h1>
+
+<!-- Fejlbesked fra ProjectService, fx hvis datoerne ligger uden for projektets periode -->
+<p th:if="${error}" th:text="${error}" style="color: red;">Fejlbesked</p>
+
+<form th:action="@{/subprojects/save}" th:object="${subProject}" method="post">
+    <!-- Skjulte felter: hvilket delprojekt det er, og hvilket projekt det hører til -->
+    <input type="hidden" th:field="*{subProjectId}">
+    <input type="hidden" th:field="*{projectId}">
+    <p>
+        <label for="name">Navn</label><br>
+        <input type="text" id="name" th:field="*{name}" required maxlength="100">
+    </p>
+    <p>
+        <label for="description">Beskrivelse</label><br>
+        <textarea id="description" th:field="*{description}" rows="3"></textarea>
+    </p>
+    <p>
+        <label for="startDate">Startdato</label><br>
+        <input type="date" id="startDate" th:field="*{startDate}" required>
+    </p>
+    <p>
+        <label for="endDate">Slutdato</label><br>
+        <input type="date" id="endDate" th:field="*{endDate}" required>
+    </p>
+    <button type="submit">Gem</button>
+    <a th:href="@{/projects/{id}(id=${subProject.projectId})}">Annuller</a>
+</form>
+</body>
+</html>
