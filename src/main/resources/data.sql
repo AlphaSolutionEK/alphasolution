@@ -19,14 +19,14 @@ INSERT INTO task (id, subproject_id, name, description, estimated_hours, start_d
 VALUES
     (1, 1, 'Login System', 'Implementering af login', 10.00, '2026-12-01', '2026-12-05', 'IN_PROGRESS'),
     (2, 1, 'Product Management', 'CRUD for produkter', 16.00, '2026-12-04', '2026-12-10', 'NOT_STARTED'),
-    (3, 2, 'Homepage', 'Design af forsiden', 8.00, '2026-12-01', '2026-12-05', 'COMPLETED'),
+    (3, 2, 'Homepage', 'Design af forsiden', 8.00, '2026-12-01', '2026-12-05', 'DONE'),
     (4, 2, 'Navigation', 'Udvikling af navigation', 4.00, '2026-12-06', '2026-12-09', 'NOT_STARTED'),
     (5, 3, 'Database Design', 'Oprettelse af databasetabeller', 12.00, '2026-12-01', '2026-12-08', 'NOT_STARTED');
 
 
 INSERT INTO subtask (id, task_id, name, estimated_hours, status)
 VALUES
-    (1, 1, 'Create Controller', 3.00, 'COMPLETED'),
+    (1, 1, 'Create Controller', 3.00, 'DONE'),
     (2, 1, 'Validate User', 5.00, 'IN_PROGRESS'),
     (3, 1, 'Test Login', 2.00, 'NOT_STARTED'),
     (4, 5, 'Create ER Diagram', 4.00, 'NOT_STARTED'),

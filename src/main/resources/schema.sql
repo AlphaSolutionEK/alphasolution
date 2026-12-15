@@ -1,5 +1,5 @@
 -- Smart Project Planner - oprettelse af database
-    --f
+
 -- Tabellerne slettes i omvendt rækkefølge, så fremmednøglerne ikke blokerer.
 DROP TABLE IF EXISTS employee_skill;
 DROP TABLE IF EXISTS assignment;
@@ -19,7 +19,7 @@ CREATE TABLE project (
                          status VARCHAR(20) NOT NULL DEFAULT 'NOT_STARTED',
 
                          CHECK (end_date >= start_date),
-                         CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'))
+                         CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'DONE'))
 );
 
 CREATE TABLE subproject (
@@ -51,7 +51,7 @@ CREATE TABLE task (
 
                       CHECK (estimated_hours >= 0),
                       CHECK (end_date >= start_date),
-                      CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'))
+                      CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'DONE'))
 );
 
 CREATE TABLE subtask (
@@ -59,13 +59,13 @@ CREATE TABLE subtask (
                          task_id INT NOT NULL,
                          name VARCHAR(100) NOT NULL,
                          estimated_hours DECIMAL(8,2) NOT NULL,
-                         status VARCHAR(20) NOT NULL DEFAULT 'NOT_STARTED',
+                         status VARCHAR(20) NOT NULL DEFAULT 'DONE',
 
                          FOREIGN KEY (task_id) REFERENCES task(id)
                              ON DELETE CASCADE,
 
                          CHECK (estimated_hours >= 0),
-                         CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'))
+                         CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'DONE'))
 );
 
 CREATE TABLE employee (
