@@ -27,10 +27,14 @@ public class ProjectService {
     /** Alle projekter med hele hierarkiet indlæst. */
     public List<Project> getAllProjects() {
         List<Project> projects = projectRepository.findAll();
-        projects.forEach(this::loadHierarchy);
+        for (Project project : projects) {
+            loadHierarchy(project);
+        }
         return projects;
     }
 
+    // Henter delprojekter, opgaver og delopgaver til projektet,
+    // så projektet selv kan regne sine timer ud.
     private void loadHierarchy(Project project) {
         List<SubProject> subProjects = projectRepository.findSubProjectsByProjectId(project.getProjectId());
         for (SubProject subProject : subProjects) {
