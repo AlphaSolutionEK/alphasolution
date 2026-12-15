@@ -14,6 +14,7 @@
     <span th:text="${project.status.displayName}">I gang</span> ·
     <span th:text="${project.totalHours} + ' timer i alt, ' + ${project.remainingHours} + ' tilbage'">38 timer i alt, 30 tilbage</span>
 </p>
+<p><a th:href="@{/projects/{id}/edit(id=${project.projectId})}">Rediger projekt</a></p>
 
 <p th:if="${#lists.isEmpty(project.subProjects)}">Projektet har ingen delprojekter endnu.</p>
 

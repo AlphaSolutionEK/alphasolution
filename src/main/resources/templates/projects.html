@@ -8,6 +8,8 @@
 <body>
 <h1>Projekter</h1>
 
+<p><a th:href="@{/projects/new}">+ Opret projekt</a></p>
+
 <p th:if="${#lists.isEmpty(projects)}">Der er ingen projekter endnu.</p>
 
 <table th:unless="${#lists.isEmpty(projects)}">
