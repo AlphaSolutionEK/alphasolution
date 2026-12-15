@@ -11,30 +11,44 @@
 
 <p><a th:href="@{/employees/new}">+ Opret medarbejder</a></p>
 
-<p th:if="${#lists.isEmpty(employees)}">Der er ingen medarbejdere endnu.</p>
+<p>
+    <em>Belastning = timer pr. dag, medarbejderen skal arbejde for at nå sine opgaver,
+        i procent af medarbejderens kapacitet. Over 100 % er medarbejderen overbelastet.</em>
+</p>
 
-<table th:unless="${#lists.isEmpty(employees)}">
+<p th:if="${#lists.isEmpty(workloads)}">Der er ingen medarbejdere endnu.</p>
+
+<table th:unless="${#lists.isEmpty(workloads)}">
     <thead>
     <tr>
         <th>Navn</th>
         <th>E-mail</th>
-        <th>Kapacitet pr. dag</th>
         <th>Kompetencer</th>
+        <th>Kapacitet pr. dag</th>
+        <th>Timer tilbage</th>
+        <th>Timer pr. dag</th>
+        <th>Belastning</th>
         <th></th>
     </tr>
     </thead>
     <tbody>
-    <tr th:each="employee : ${employees}">
-        <td th:text="${employee.name}">Thomas Jensen</td>
-        <td th:text="${employee.email}">thomas@example.com</td>
-        <td th:text="${employee.dailyCapacity} + ' timer'">7.4 timer</td>
+    <!-- Hver workload indeholder en medarbejder og dennes beregnede belastning (US 12) -->
+    <tr th:each="workload : ${workloads}">
+        <td th:text="${workload.employee.name}">Thomas Jensen</td>
+        <td th:text="${workload.employee.email}">thomas@example.com</td>
         <td>
-            <span th:each="skill, info : ${employee.skills}"
+            <span th:each="skill, info : ${workload.employee.skills}"
                   th:text="${skill.name} + (${info.last} ? '' : ', ')">Java, </span>
         </td>
+        <td th:text="${workload.employee.dailyCapacity} + ' timer'">7.4 timer</td>
+        <td th:text="${#numbers.formatDecimal(workload.remainingHours, 1, 1)}">6,0</td>
+        <td th:text="${#numbers.formatDecimal(workload.dailyHoursNeeded, 1, 1)}">1,2</td>
+        <!-- Rød og fed tekst, hvis medarbejderen er overbelastet -->
+        <td th:text="${workload.loadPercent} + ' %'"
+            th:style="${workload.overloaded} ? 'color: red; font-weight: bold;' : ''">16 %</td>
         <td>
-            <a th:href="@{/employees/{id}/edit(id=${employee.employeeId})}">Rediger</a>
-            <form th:action="@{/employees/{id}/delete(id=${employee.employeeId})}" method="post" style="display: inline;"
+            <a th:href="@{/employees/{id}/edit(id=${workload.employee.employeeId})}">Rediger</a>
+            <form th:action="@{/employees/{id}/delete(id=${workload.employee.employeeId})}" method="post" style="display: inline;"
                   onsubmit="return confirm('Er du sikker? Medarbejderen fjernes også fra alle opgaver.');">
                 <button type="submit">Slet</button>
             </form>

@@ -2,6 +2,7 @@ package ek.alphasolution.smartprojectplanner.controller;
 
 import ek.alphasolution.smartprojectplanner.model.Employee;
 import ek.alphasolution.smartprojectplanner.model.Skill;
+import ek.alphasolution.smartprojectplanner.service.AssignmentService;
 import ek.alphasolution.smartprojectplanner.service.EmployeeService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,15 +23,17 @@ import java.util.List;
 public class EmployeeController {
 
     private final EmployeeService employeeService;
+    private final AssignmentService assignmentService;
 
-    public EmployeeController(EmployeeService employeeService) {
+    public EmployeeController(EmployeeService employeeService, AssignmentService assignmentService) {
         this.employeeService = employeeService;
+        this.assignmentService = assignmentService;
     }
 
-    /** Liste over alle medarbejdere. */
+    /** US 12: Liste over alle medarbejdere med deres arbejdsbelastning fra i dag. */
     @GetMapping("/employees")
     public String showEmployees(Model model) {
-        model.addAttribute("employees", employeeService.getAllEmployees());
+        model.addAttribute("workloads", assignmentService.getAllWorkloads(LocalDate.now()));
         return "employees";
     }
 
