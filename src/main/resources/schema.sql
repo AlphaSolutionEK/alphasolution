@@ -1,4 +1,5 @@
 -- Smart Project Planner - oprettelse af database
+    --
 -- Tabellerne slettes i omvendt rækkefølge, så fremmednøglerne ikke blokerer.
 DROP TABLE IF EXISTS employee_skill;
 DROP TABLE IF EXISTS assignment;

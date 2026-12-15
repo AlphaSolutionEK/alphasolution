@@ -15,7 +15,7 @@ public class Project {
     private String description;
     private LocalDate startDate;
     private LocalDate deadline;
-    private Status status = Status.NOT_STARTED;
+    private Status status = Status.NOT_STARTED;//
     private Integer managerId; // projektleder; null hvis ingen
     private List<SubProject> subProjects = new ArrayList<>();
 
