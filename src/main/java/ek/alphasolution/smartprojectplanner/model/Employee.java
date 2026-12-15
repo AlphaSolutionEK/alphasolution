@@ -13,7 +13,7 @@ public class Employee {
     private String email;
     private String password;
     private Role role;
-    private double dailyCapacity = 7.4; // timer pr. arbejdsdag (37 timer / 5 dage)
+    private double dailyCapacity = 7.4; // timer pr. arbejdsdag (37 timer / 5 dage).ok
     private List<Skill> skills = new ArrayList<>();
 
     public Employee() {
