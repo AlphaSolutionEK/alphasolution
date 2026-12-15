@@ -1,5 +1,6 @@
 package ek.alphasolution.smartprojectplanner.controller;
 
+import ek.alphasolution.smartprojectplanner.model.Assignment;
 import ek.alphasolution.smartprojectplanner.model.Employee;
 import ek.alphasolution.smartprojectplanner.model.Task;
 import ek.alphasolution.smartprojectplanner.service.AssignmentService;
@@ -72,9 +73,18 @@ public class AssignmentController {
             employeeNames.put(employee.getEmployeeId(), employee.getName());
         }
 
+        // Læg de tildelte timer sammen, så siden kan vise hvor mange timer der er ledige
+        List<Assignment> assignments = assignmentService.getAssignmentsForTask(taskId);
+        double assignedHours = 0;
+        for (Assignment assignment : assignments) {
+            assignedHours += assignment.getAssignedHours();
+        }
+
         model.addAttribute("task", task);
         model.addAttribute("projectId", projectService.getSubProject(task.getSubProjectId()).getProjectId());
-        model.addAttribute("assignments", assignmentService.getAssignmentsForTask(taskId));
+        model.addAttribute("assignments", assignments);
+        model.addAttribute("assignedHours", assignedHours);
+        model.addAttribute("freeHours", task.getTotalHours() - assignedHours);
         model.addAttribute("employees", employees);
         model.addAttribute("employeeNames", employeeNames);
         model.addAttribute("error", error);
