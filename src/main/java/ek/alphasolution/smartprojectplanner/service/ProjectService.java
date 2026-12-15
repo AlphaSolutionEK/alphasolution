@@ -1,12 +1,14 @@
 package ek.alphasolution.smartprojectplanner.service;
 
 import ek.alphasolution.smartprojectplanner.model.Project;
+import ek.alphasolution.smartprojectplanner.model.Status;
 import ek.alphasolution.smartprojectplanner.model.SubProject;
 import ek.alphasolution.smartprojectplanner.model.Task;
 import ek.alphasolution.smartprojectplanner.repository.ProjectRepository;
 import ek.alphasolution.smartprojectplanner.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 //
 /**
@@ -31,6 +33,34 @@ public class ProjectService {
             loadHierarchy(project);
         }
         return projects;
+    }
+
+    /** Returnerer ét projekt, eller null hvis det ikke findes. */
+    public Project getProject(int projectId) {
+        return projectRepository.findById(projectId);
+    }
+
+    /** US 1: Opret projekt. Kaster en fejl, hvis datoerne ikke giver mening. */
+    public void createProject(Project project) {
+        checkDates(project.getStartDate(), project.getEndDate());
+        project.setStatus(Status.NOT_STARTED);
+        projectRepository.save(project);
+    }
+
+    /** US 3: Opret delprojekt under et projekt. */
+    public void createSubProject(SubProject subProject) {
+        checkDates(subProject.getStartDate(), subProject.getEndDate());
+        projectRepository.saveSubProject(subProject);
+    }
+
+    // Slutdatoen må ikke ligge før startdatoen.
+    private void checkDates(LocalDate startDate, LocalDate endDate) {
+        if (startDate == null || endDate == null) {
+            throw new IllegalArgumentException("Udfyld både start- og slutdato.");
+        }
+        if (endDate.isBefore(startDate)) {
+            throw new IllegalArgumentException("Slutdatoen kan ikke ligge før startdatoen.");
+        }
     }
 
     // Henter delprojekter, opgaver og delopgaver til projektet,
