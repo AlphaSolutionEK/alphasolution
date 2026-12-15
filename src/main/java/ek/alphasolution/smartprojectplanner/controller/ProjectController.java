@@ -1,11 +1,13 @@
 package ek.alphasolution.smartprojectplanner.controller;
 
 import ek.alphasolution.smartprojectplanner.model.Project;
+import ek.alphasolution.smartprojectplanner.model.SubProject;
 import ek.alphasolution.smartprojectplanner.service.ProjectService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 //
 /**
@@ -43,6 +45,35 @@ public class ProjectController {
             model.addAttribute("project", project);
             model.addAttribute("error", e.getMessage());
             return "project-form";
+        }
+        return "redirect:/";
+    }
+
+    /** US 3: Vis formularen til at oprette et delprojekt under projektet med det givne id. */
+    @GetMapping("/projects/{projectId}/subprojects/new")
+    public String showCreateSubProjectForm(@PathVariable int projectId, Model model) {
+        Project project = projectService.getProject(projectId);
+        if (project == null) {
+            return "redirect:/";
+        }
+        SubProject subProject = new SubProject();
+        subProject.setProjectId(projectId);
+        model.addAttribute("project", project);
+        model.addAttribute("subProject", subProject);
+        return "subproject-form";
+    }
+
+    /** US 3: Gem det nye delprojekt. */
+    @PostMapping("/projects/{projectId}/subprojects/new")
+    public String createSubProject(@PathVariable int projectId, @ModelAttribute SubProject subProject, Model model) {
+        subProject.setProjectId(projectId);
+        try {
+            projectService.createSubProject(subProject);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("project", projectService.getProject(projectId));
+            model.addAttribute("subProject", subProject);
+            model.addAttribute("error", e.getMessage());
+            return "subproject-form";
         }
         return "redirect:/";
     }

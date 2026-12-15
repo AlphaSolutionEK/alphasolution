@@ -22,6 +22,7 @@
         <th>Timer i alt</th>
         <th>Timer tilbage</th>
         <th>Færdig</th>
+        <th></th>
     </tr>
     </thead>
     <tbody>
@@ -33,6 +34,7 @@
         <td th:text="${project.totalHours}">38</td>
         <td th:text="${project.remainingHours}">30</td>
         <td th:text="${project.progressPercent} + ' %'">21 %</td>
+        <td><a th:href="@{/projects/{id}/subprojects/new(id=${project.projectId})}">+ Tilføj delprojekt</a></td>
     </tr>
     </tbody>
 </table>
