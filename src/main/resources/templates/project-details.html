@@ -81,9 +81,20 @@
             <td>
                 <ul th:unless="${#lists.isEmpty(task.subTasks)}">
                     <li th:each="subTask : ${task.subTasks}">
-                        <span th:text="${subTask.name} + ' (' + ${subTask.estimatedHours} + ' timer, ' + ${subTask.status.displayName} + ')'">
-                            Create Controller (3 timer, Færdig)
+                        <span th:text="${subTask.name} + ' (' + ${subTask.estimatedHours} + ' timer)'">
+                            Create Controller (3 timer)
                         </span>
+                        <!-- US 15: Samme status-dropdown som ved opgaverne -->
+                        <form th:action="@{/tasks/{taskId}/subtasks/{id}/status(taskId=${task.taskId}, id=${subTask.subTaskId})}"
+                              method="post" style="display: inline;">
+                            <select name="status">
+                                <option th:each="status : ${statuses}"
+                                        th:value="${status}"
+                                        th:text="${status.displayName}"
+                                        th:selected="${status == subTask.status}">I gang</option>
+                            </select>
+                            <button type="submit">Gem</button>
+                        </form>
                         <form th:action="@{/tasks/{taskId}/subtasks/{id}/delete(taskId=${task.taskId}, id=${subTask.subTaskId})}"
                               method="post" style="display: inline;"
                               onsubmit="return confirm('Er du sikker på, at du vil slette delopgaven?');">
