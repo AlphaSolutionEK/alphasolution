@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Medarbejdere – Smart Project Planner</title>
+</head>
+<body>
+<p><a th:href="@{/}">← Alle projekter</a></p>
+
+<h1>Medarbejdere</h1>
+
+<p><a th:href="@{/employees/new}">+ Opret medarbejder</a></p>
+
+<p th:if="${#lists.isEmpty(employees)}">Der er ingen medarbejdere endnu.</p>
+
+<table th:unless="${#lists.isEmpty(employees)}">
+    <thead>
+    <tr>
+        <th>Navn</th>
+        <th>E-mail</th>
+        <th>Kapacitet pr. dag</th>
+        <th>Kompetencer</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="employee : ${employees}">
+        <td th:text="${employee.name}">Thomas Jensen</td>
+        <td th:text="${employee.email}">thomas@example.com</td>
+        <td th:text="${employee.dailyCapacity} + ' timer'">7.4 timer</td>
+        <td>
+            <span th:each="skill, info : ${employee.skills}"
+                  th:text="${skill.name} + (${info.last} ? '' : ', ')">Java, </span>
+        </td>
+        <td>
+            <a th:href="@{/employees/{id}/edit(id=${employee.employeeId})}">Rediger</a>
+            <form th:action="@{/employees/{id}/delete(id=${employee.employeeId})}" method="post" style="display: inline;"
+                  onsubmit="return confirm('Er du sikker? Medarbejderen fjernes også fra alle opgaver.');">
+                <button type="submit">Slet</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
