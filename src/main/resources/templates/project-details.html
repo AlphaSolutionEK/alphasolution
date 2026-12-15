@@ -69,11 +69,18 @@
             <td th:text="${task.status.displayName}">I gang</td>
             <td>
                 <ul th:unless="${#lists.isEmpty(task.subTasks)}">
-                    <li th:each="subTask : ${task.subTasks}"
-                        th:text="${subTask.name} + ' (' + ${subTask.estimatedHours} + ' timer, ' + ${subTask.status.displayName} + ')'">
-                        Create Controller (3 timer, Færdig)
+                    <li th:each="subTask : ${task.subTasks}">
+                        <span th:text="${subTask.name} + ' (' + ${subTask.estimatedHours} + ' timer, ' + ${subTask.status.displayName} + ')'">
+                            Create Controller (3 timer, Færdig)
+                        </span>
+                        <form th:action="@{/tasks/{taskId}/subtasks/{id}/delete(taskId=${task.taskId}, id=${subTask.subTaskId})}"
+                              method="post" style="display: inline;"
+                              onsubmit="return confirm('Er du sikker på, at du vil slette delopgaven?');">
+                            <button type="submit">Slet</button>
+                        </form>
                     </li>
                 </ul>
+                <a th:href="@{/tasks/{id}/subtasks/new(id=${task.taskId})}">+ Tilføj delopgave</a>
             </td>
             <td>
                 <a th:href="@{/tasks/{id}/edit(id=${task.taskId})}">Rediger</a>
