@@ -1,6 +1,7 @@
 package ek.alphasolution.smartprojectplanner.controller;
 
 import ek.alphasolution.smartprojectplanner.model.SubProject;
+import ek.alphasolution.smartprojectplanner.model.SubTask;
 import ek.alphasolution.smartprojectplanner.model.Task;
 import ek.alphasolution.smartprojectplanner.service.TaskService;
 import org.springframework.stereotype.Controller;
@@ -53,5 +54,41 @@ public class TaskController {
             return "task-form";
         }
         return "redirect:/projects/" + subProject.getProjectId();
+    }
+
+    /** US 5: Vis formularen til at oprette en delopgave under opgaven med det givne id. */
+    @GetMapping("/tasks/{taskId}/subtasks/new")
+    public String showCreateSubTaskForm(@PathVariable int taskId, Model model) {
+        Task task = taskService.getTask(taskId);
+        if (task == null) {
+            return "redirect:/";
+        }
+        SubTask subTask = new SubTask();
+        subTask.setTaskId(taskId);
+        model.addAttribute("task", task);
+        model.addAttribute("projectId", taskService.getProjectIdForTask(task));
+        model.addAttribute("subTask", subTask);
+        return "subtask-form";
+    }
+
+    /** US 5: Gem den nye delopgave og gå tilbage til projektsiden. */
+    @PostMapping("/tasks/{taskId}/subtasks/new")
+    public String createSubTask(@PathVariable int taskId, @ModelAttribute SubTask subTask, Model model) {
+        Task task = taskService.getTask(taskId);
+        if (task == null) {
+            return "redirect:/";
+        }
+        int projectId = taskService.getProjectIdForTask(task);
+        subTask.setTaskId(taskId);
+        try {
+            taskService.createSubTask(subTask);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("task", task);
+            model.addAttribute("projectId", projectId);
+            model.addAttribute("subTask", subTask);
+            model.addAttribute("error", e.getMessage());
+            return "subtask-form";
+        }
+        return "redirect:/projects/" + projectId;
     }
 }
