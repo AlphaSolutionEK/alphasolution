@@ -8,7 +8,16 @@
 <p><a th:href="@{/projects/{id}(id=${projectId})}">← Tilbage til projektet</a></p>
 
 <h1 th:text="'Medarbejdere på: ' + ${task.name}">Medarbejdere på: Login System</h1>
-<p th:text="'Opgaven er på ' + ${task.totalHours} + ' timer.'">Opgaven er på 10 timer.</p>
+<p>
+    <strong th:text="${assignedHours} + ' af ' + ${task.totalHours} + ' timer er tildelt. ' + ${freeHours} + ' timer er ledige.'">
+        10.0 af 10.0 timer er tildelt. 0.0 timer er ledige.
+    </strong>
+</p>
+<!-- Er opgaven fuldt besat, forklares hvad man kan gøre -->
+<p th:if="${freeHours <= 0}">
+    Opgaven er fuldt besat. Du kan fjerne en medarbejder, give en medarbejder færre timer,
+    eller gøre opgaven større (rediger opgaven, eller tilføj en delopgave, hvis den har delopgaver).
+</p>
 
 <!-- Fejlbesked fra AssignmentService, fx hvis der tildeles flere timer end opgaven har -->
 <p th:if="${error}" th:text="${error}" style="color: red;">Fejlbesked</p>
