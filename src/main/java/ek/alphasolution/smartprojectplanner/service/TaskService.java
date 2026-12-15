@@ -46,6 +46,14 @@ public class TaskService {
         if (task.getEndDate().isBefore(task.getStartDate())) {
             throw new IllegalArgumentException("Slutdatoen kan ikke ligge før startdatoen.");
         }
+
+        // Opgaven skal ligge inden for delprojektets periode.
+        SubProject subProject = projectRepository.findSubProjectById(task.getSubProjectId());
+        if (task.getStartDate().isBefore(subProject.getStartDate())
+                || task.getEndDate().isAfter(subProject.getEndDate())) {
+            throw new IllegalArgumentException("Opgaven skal ligge inden for delprojektets periode ("
+                    + subProject.getStartDate() + " til " + subProject.getEndDate() + ").");
+        }
         if (task.getEstimatedHours() == null || task.getEstimatedHours() < 0) {
             throw new IllegalArgumentException("Estimerede timer skal være 0 eller mere.");
         }

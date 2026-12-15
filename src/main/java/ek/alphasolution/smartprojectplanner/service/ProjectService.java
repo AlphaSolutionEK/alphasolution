@@ -59,6 +59,14 @@ public class ProjectService {
     /** US 3: Opret delprojekt under et projekt. */
     public void createSubProject(SubProject subProject) {
         checkDates(subProject.getStartDate(), subProject.getEndDate());
+
+        // Delprojektet skal ligge inden for projektets periode.
+        Project project = projectRepository.findById(subProject.getProjectId());
+        if (subProject.getStartDate().isBefore(project.getStartDate())
+                || subProject.getEndDate().isAfter(project.getEndDate())) {
+            throw new IllegalArgumentException("Delprojektet skal ligge inden for projektets periode ("
+                    + project.getStartDate() + " til " + project.getEndDate() + ").");
+        }
         projectRepository.saveSubProject(subProject);
     }
 
