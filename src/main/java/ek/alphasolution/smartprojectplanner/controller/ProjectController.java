@@ -29,6 +29,17 @@ public class ProjectController {
         return "projects";
     }
 
+    /** Projektsiden: ét projekt med delprojekter, opgaver og delopgaver. */
+    @GetMapping("/projects/{projectId}")
+    public String showProject(@PathVariable int projectId, Model model) {
+        Project project = projectService.getProjectWithDetails(projectId);
+        if (project == null) {
+            return "redirect:/";
+        }
+        model.addAttribute("project", project);
+        return "project-details";
+    }
+
     /** US 1: Vis formularen til at oprette et projekt. */
     @GetMapping("/projects/new")
     public String showCreateProjectForm(Model model) {
@@ -75,6 +86,6 @@ public class ProjectController {
             model.addAttribute("error", e.getMessage());
             return "subproject-form";
         }
-        return "redirect:/";
+        return "redirect:/projects/" + projectId;
     }
 }

@@ -28,7 +28,7 @@
     </thead>
     <tbody>
     <tr th:each="project : ${projects}">
-        <td th:text="${project.name}">Webshop</td>
+        <td><a th:href="@{/projects/{id}(id=${project.projectId})}" th:text="${project.name}">Webshop</a></td>
         <td th:text="${project.startDate}">2026-12-01</td>
         <td th:text="${project.endDate}">2026-12-16</td>
         <td th:text="${project.status.displayName}">I gang</td>

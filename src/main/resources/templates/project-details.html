@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${project.name} + ' – Smart Project Planner'">Projekt – Smart Project Planner</title>
+</head>
+<body>
+<p><a th:href="@{/}">← Alle projekter</a></p>
+
+<h1 th:text="${project.name}">Webshop</h1>
+<p th:text="${project.description}">Beskrivelse</p>
+<p>
+    <span th:text="${project.startDate} + ' til ' + ${project.endDate}">2026-12-01 til 2026-12-16</span> ·
+    <span th:text="${project.status.displayName}">I gang</span> ·
+    <span th:text="${project.totalHours} + ' timer i alt, ' + ${project.remainingHours} + ' tilbage'">38 timer i alt, 27 tilbage</span>
+</p>
+
+<p><a th:href="@{/projects/{id}/subprojects/new(id=${project.projectId})}">+ Tilføj delprojekt</a></p>
+
+<p th:if="${#lists.isEmpty(project.subProjects)}">Projektet har ingen delprojekter endnu.</p>
+
+<!-- Ét afsnit for hvert delprojekt, med en tabel over dets opgaver -->
+<div th:each="subProject : ${project.subProjects}">
+    <h2 th:text="${subProject.name} + ' (' + ${subProject.totalHours} + ' timer)'">Backend (26 timer)</h2>
+    <p th:text="${subProject.startDate} + ' til ' + ${subProject.endDate}">2026-12-01 til 2026-12-10</p>
+    <p><a th:href="@{/subprojects/{id}/tasks/new(id=${subProject.subProjectId})}">+ Tilføj opgave</a></p>
+
+    <p th:if="${#lists.isEmpty(subProject.tasks)}">Ingen opgaver endnu.</p>
+
+    <table th:unless="${#lists.isEmpty(subProject.tasks)}">
+        <thead>
+        <tr>
+            <th>Opgave</th>
+            <th>Start</th>
+            <th>Slut</th>
+            <th>Timer</th>
+            <th>Status</th>
+            <th>Delopgaver</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${subProject.tasks}">
+            <td th:text="${task.name}">Login System</td>
+            <td th:text="${task.startDate}">2026-12-01</td>
+            <td th:text="${task.endDate}">2026-12-05</td>
+            <td th:text="${task.totalHours}">10</td>
+            <td th:text="${task.status.displayName}">I gang</td>
+            <td>
+                <ul th:unless="${#lists.isEmpty(task.subTasks)}">
+                    <li th:each="subTask : ${task.subTasks}"
+                        th:text="${subTask.name} + ' (' + ${subTask.estimatedHours} + ' timer, ' + ${subTask.status.displayName} + ')'">
+                        Create Controller (3 timer, Færdig)
+                    </li>
+                </ul>
+            </td>
+            <td><a th:href="@{/tasks/{id}/subtasks/new(id=${task.taskId})}">+ Tilføj delopgave</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

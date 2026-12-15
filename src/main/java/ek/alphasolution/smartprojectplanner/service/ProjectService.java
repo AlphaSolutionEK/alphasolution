@@ -40,6 +40,15 @@ public class ProjectService {
         return projectRepository.findById(projectId);
     }
 
+    /** Ét projekt med delprojekter, opgaver og delopgaver. Bruges på projektsiden. */
+    public Project getProjectWithDetails(int projectId) {
+        Project project = projectRepository.findById(projectId);
+        if (project != null) {
+            loadHierarchy(project);
+        }
+        return project;
+    }
+
     /** US 1: Opret projekt. Kaster en fejl, hvis datoerne ikke giver mening. */
     public void createProject(Project project) {
         checkDates(project.getStartDate(), project.getEndDate());
