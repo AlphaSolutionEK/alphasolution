@@ -66,7 +66,18 @@
                 <br th:if="${task.hasSubTasks()}">
                 <small th:if="${task.hasSubTasks()}">(sum af delopgaver)</small>
             </td>
-            <td th:text="${task.status.displayName}">I gang</td>
+            <td>
+                <!-- US 15: Vælg ny status og tryk Gem. Den nuværende status er valgt på forhånd. -->
+                <form th:action="@{/tasks/{id}/status(id=${task.taskId})}" method="post">
+                    <select name="status">
+                        <option th:each="status : ${statuses}"
+                                th:value="${status}"
+                                th:text="${status.displayName}"
+                                th:selected="${status == task.status}">I gang</option>
+                    </select>
+                    <button type="submit">Gem</button>
+                </form>
+            </td>
             <td>
                 <ul th:unless="${#lists.isEmpty(task.subTasks)}">
                     <li th:each="subTask : ${task.subTasks}">
