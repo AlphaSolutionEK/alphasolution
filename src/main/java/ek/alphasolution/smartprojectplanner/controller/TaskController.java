@@ -1,4 +1,74 @@
 package ek.alphasolution.smartprojectplanner.controller;
 
+import ek.alphasolution.smartprojectplanner.model.Task;
+import ek.alphasolution.smartprojectplanner.service.ProjectService;
+import ek.alphasolution.smartprojectplanner.service.TaskService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+
+/**
+ * Håndterer siderne for opgaver og delopgaver.
+ */
+@Controller
 public class TaskController {
+
+    private final TaskService taskService;
+    private final ProjectService projectService;
+
+    public TaskController(TaskService taskService, ProjectService projectService) {
+        this.taskService = taskService;
+        this.projectService = projectService;
+    }
+
+    /** US 4: Vis en tom formular til en ny opgave under delprojektet. */
+    @GetMapping("/subprojects/{subProjectId}/tasks/new")
+    public String showCreateTaskForm(@PathVariable int subProjectId, Model model) {
+        Task task = new Task();
+        task.setSubProjectId(subProjectId);
+        model.addAttribute("task", task);
+        model.addAttribute("projectId", findProjectId(subProjectId));
+        return "task-form";
+    }
+
+    /** US 6: Vis formularen udfyldt med en eksisterende opgave. */
+    @GetMapping("/tasks/{taskId}/edit")
+    public String showEditTaskForm(@PathVariable int taskId, Model model) {
+        Task task = taskService.getTask(taskId);
+        model.addAttribute("task", task);
+        model.addAttribute("projectId", findProjectId(task.getSubProjectId()));
+        return "task-form";
+    }
+
+    /** US 4 + US 6: Gem opgaven. Id 0 = ny opgave, ellers opdateres den eksisterende. */
+    @PostMapping("/tasks/save")
+    public String saveTask(@ModelAttribute Task task, Model model) {
+        int projectId = findProjectId(task.getSubProjectId());
+        try {
+            taskService.saveTask(task);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("task", task);
+            model.addAttribute("projectId", projectId);
+            model.addAttribute("error", e.getMessage());
+            return "task-form";
+        }
+        return "redirect:/projects/" + projectId;
+    }
+
+    /** US 7: Slet opgaven. Delopgaverne slettes med (ON DELETE CASCADE). */
+    @PostMapping("/tasks/{taskId}/delete")
+    public String deleteTask(@PathVariable int taskId) {
+        // Vi skal kende projektet, før opgaven slettes, så vi kan gå tilbage til det
+        int projectId = findProjectId(taskService.getTask(taskId).getSubProjectId());
+        taskService.deleteTask(taskId);
+        return "redirect:/projects/" + projectId;
+    }
+
+    // Finder projektet, som delprojektet hører til, så vi kan sende brugeren tilbage til projektsiden.
+    private int findProjectId(int subProjectId) {
+        return projectService.getSubProject(subProjectId).getProjectId();
+    }
 }

@@ -39,6 +39,8 @@
         </form>
     </div>
 
+    <p><a th:href="@{/subprojects/{id}/tasks/new(id=${subProject.subProjectId})}">+ Tilføj opgave</a></p>
+
     <p th:if="${#lists.isEmpty(subProject.tasks)}">Ingen opgaver endnu.</p>
 
     <table th:unless="${#lists.isEmpty(subProject.tasks)}">
@@ -50,6 +52,7 @@
             <th>Timer</th>
             <th>Status</th>
             <th>Delopgaver</th>
+            <th></th>
         </tr>
         </thead>
         <tbody>
@@ -71,6 +74,13 @@
                         Create Controller (3 timer, Færdig)
                     </li>
                 </ul>
+            </td>
+            <td>
+                <a th:href="@{/tasks/{id}/edit(id=${task.taskId})}">Rediger</a>
+                <form th:action="@{/tasks/{id}/delete(id=${task.taskId})}" method="post" style="display: inline;"
+                      onsubmit="return confirm('Er du sikker? Opgaven og dens delopgaver bliver slettet.');">
+                    <button type="submit">Slet</button>
+                </form>
             </td>
         </tr>
         </tbody>
