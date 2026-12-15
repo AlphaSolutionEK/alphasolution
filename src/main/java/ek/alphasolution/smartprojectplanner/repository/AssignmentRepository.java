@@ -19,27 +19,36 @@ public class AssignmentRepository {
         this.jdbc = jdbc;
     }
 
+    // Laver én række fra assignment-tabellen om til et Assignment-objekt.
     private final RowMapper<Assignment> assignmentMapper = (rs, rowNum) -> new Assignment(
             rs.getInt("task_id"),
             rs.getInt("employee_id"),
             rs.getDouble("assigned_hours"));
 
-    /** Tildeler en medarbejder til en opgave. Findes tildelingen allerede, opdateres timerne. */
+    /** Tildeler en medarbejder til en opgave med et antal timer. */
     public void save(Assignment assignment) {
-        jdbc.update("INSERT INTO assignment (task_id, employee_id, assigned_hours) VALUES (?, ?, ?) " +
-                        "ON DUPLICATE KEY UPDATE assigned_hours = VALUES(assigned_hours)",
-                assignment.getTaskId(), assignment.getEmployeeId(), assignment.getAssignedHours());
+        String sql = "INSERT INTO assignment (task_id, employee_id, assigned_hours) VALUES (?, ?, ?)";
+        jdbc.update(sql, assignment.getTaskId(), assignment.getEmployeeId(), assignment.getAssignedHours());
+    }
+
+    /** Ændrer antallet af timer på en tildeling, der allerede findes. */
+    public void updateHours(Assignment assignment) {
+        String sql = "UPDATE assignment SET assigned_hours = ? WHERE task_id = ? AND employee_id = ?";
+        jdbc.update(sql, assignment.getAssignedHours(), assignment.getTaskId(), assignment.getEmployeeId());
     }
 
     public List<Assignment> findByTaskId(int taskId) {
-        return jdbc.query("SELECT * FROM assignment WHERE task_id = ?", assignmentMapper, taskId);
+        String sql = "SELECT * FROM assignment WHERE task_id = ?";
+        return jdbc.query(sql, assignmentMapper, taskId);
     }
 
     public List<Assignment> findByEmployeeId(int employeeId) {
-        return jdbc.query("SELECT * FROM assignment WHERE employee_id = ?", assignmentMapper, employeeId);
+        String sql = "SELECT * FROM assignment WHERE employee_id = ?";
+        return jdbc.query(sql, assignmentMapper, employeeId);
     }
 
     public void delete(int taskId, int employeeId) {
-        jdbc.update("DELETE FROM assignment WHERE task_id = ? AND employee_id = ?", taskId, employeeId);
+        String sql = "DELETE FROM assignment WHERE task_id = ? AND employee_id = ?";
+        jdbc.update(sql, taskId, employeeId);
     }
 }
