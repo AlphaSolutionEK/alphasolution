@@ -1,0 +1,212 @@
+/* Fælles stylesheet for Smart Project Planner.
+   Alle sider henter den med <link rel="stylesheet" th:href="@{/css/style.css}">. */
+
+/* ---------- Farver, så de kun skal ændres ét sted ---------- */
+:root {
+    --primary: #1f4e79;      /* mørkeblå: menu, knapper og overskrifter */
+    --primary-light: #e8f0f8;
+    --border: #d0d7de;
+    --text: #222222;
+    --muted: #666666;
+    --red: #c62828;
+    --green: #2e7d32;
+    --yellow: #f9a825;
+    --grey: #757575;
+}
+
+/* ---------- Grundlæggende ---------- */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: #f5f7fa;
+    line-height: 1.5;
+}
+
+/* Indholdet står i en hvid boks i midten af siden */
+main {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 24px 32px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2, h3 {
+    color: var(--primary);
+}
+
+h1 {
+    margin-top: 0;
+}
+
+a {
+    color: var(--primary);
+}
+
+small {
+    color: var(--muted);
+}
+
+/* ---------- Menu øverst (fragments/header.html) ---------- */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 32px;
+    background: var(--primary);
+    color: white;
+}
+
+.header .logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+}
+
+.header a:hover {
+    text-decoration: underline;
+}
+
+/* Brugerens navn og "Log ud" skubbes ud til højre */
+.header .user {
+    margin-left: auto;
+}
+
+/* ---------- Tabeller ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 24px 0;
+}
+
+th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: var(--primary-light);
+}
+
+tr:hover td {
+    background: #fafbfc;
+}
+
+/* ---------- Formularer ---------- */
+label {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 4px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* Slet-knapper er røde, så man ikke trykker på dem ved en fejl */
+.delete button,
+button.delete {
+    background: var(--red);
+}
+
+/* Formularer der står på samme linje som tekst, fx Slet- og Gem-knapper i tabeller */
+.inline {
+    display: inline;
+}
+
+/* ---------- Beskeder og markeringer ---------- */
+/* Fejlbesked fra en Service, fx "Slutdatoen må ikke ligge før startdatoen" */
+.error {
+    padding: 8px 12px;
+    border-left: 4px solid var(--red);
+    background: #fdecea;
+    color: var(--red);
+}
+
+/* "Forsinket" ved opgaver og tal over 0 forsinkede opgaver */
+.overdue {
+    color: var(--red);
+    font-weight: bold;
+}
+
+/* Gul note, fx at en opgaves timer kommer fra delopgaverne */
+.note {
+    color: #b35c00;
+}
+
+/* Projektets status på dashboardet og i rapporten (ProjectHealth) */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.health-green  { background: var(--green); }
+.health-yellow { background: var(--yellow); color: var(--text); }
+.health-red    { background: var(--red); }
+.health-grey   { background: var(--grey); }
+
+/* ---------- Login-siden ---------- */
+.login {
+    max-width: 380px;
+    margin-top: 80px;
+}
+
+/* ---------- Print (projektrapporten, US 22) ---------- */
+@media print {
+    .no-print {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    main {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+}

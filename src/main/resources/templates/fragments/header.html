@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Fælles menu øverst på alle sider. Hentes ind med th:replace="~{fragments/header :: header}".
+     Så skal menuen kun rettes ét sted. -->
+<nav class="header no-print" th:fragment="header">
+    <span class="logo">Smart Project Planner</span>
+    <a th:href="@{/}">Projekter</a>
+    <a th:href="@{/my-tasks}">Mine opgaver</a>
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <!-- Medarbejdere vises kun for projektledere og administratorer (US 19) -->
+    <a th:if="${session.employee.manager}" th:href="@{/employees}">Medarbejdere</a>
+    <!-- Hvem er logget ind (medarbejderen ligger i sessionen) -->
+    <span class="user">
+        <span th:text="${session.employee.name}">Thomas Jensen</span>
+        (<span th:text="${session.employee.role.displayName}">Projektleder</span>) ·
+        <a th:href="@{/logout}">Log ud</a>
+    </span>
+</nav>
+</body>
+</html>
