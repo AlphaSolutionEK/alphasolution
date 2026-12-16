@@ -34,6 +34,7 @@ public class EmployeeRepository {
         employee.setDailyCapacity(rs.getDouble("daily_capacity"));
         employee.setPassword(rs.getString("password"));
         employee.setRole(Role.valueOf(rs.getString("role")));
+        employee.setHourlyRate(rs.getDouble("hourly_rate"));
         return employee;
     };
 
@@ -64,7 +65,7 @@ public class EmployeeRepository {
     }
 
     public int save(Employee employee) {
-        String sql = "INSERT INTO employee (name, email, daily_capacity, password, role) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO employee (name, email, daily_capacity, password, role, hourly_rate) VALUES (?, ?, ?, ?, ?, ?)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbc.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -73,15 +74,16 @@ public class EmployeeRepository {
             ps.setDouble(3, employee.getDailyCapacity());
             ps.setString(4, employee.getPassword());
             ps.setString(5, employee.getRole().name());
+            ps.setDouble(6, employee.getHourlyRate());
             return ps;
         }, keyHolder);
         return keyHolder.getKey().intValue();
     }
 
     public void update(Employee employee) {
-        jdbc.update("UPDATE employee SET name = ?, email = ?, daily_capacity = ?, password = ?, role = ? WHERE id = ?",
+        jdbc.update("UPDATE employee SET name = ?, email = ?, daily_capacity = ?, password = ?, role = ?, hourly_rate = ? WHERE id = ?",
                 employee.getName(), employee.getEmail(), employee.getDailyCapacity(),
-                employee.getPassword(), employee.getRole().name(), employee.getEmployeeId());
+                employee.getPassword(), employee.getRole().name(), employee.getHourlyRate(), employee.getEmployeeId());
     }
 
     public void deleteById(int id) {

@@ -25,6 +25,11 @@
         <label for="dailyCapacity">Kapacitet pr. dag (timer)</label><br>
         <input type="number" id="dailyCapacity" th:field="*{dailyCapacity}" min="0.5" max="24" step="0.1" required>
     </p>
+    <p>
+        <!-- US 21: Bruges til at beregne hvad et projekt koster -->
+        <label for="hourlyRate">Timepris (kr.)</label><br>
+        <input type="number" id="hourlyRate" th:field="*{hourlyRate}" min="0" step="1" required>
+    </p>
 
     <!-- US 19: Rollen bestemmer hvad medarbejderen må, når den er logget ind -->
     <p>

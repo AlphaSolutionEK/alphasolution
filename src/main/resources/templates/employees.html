@@ -25,6 +25,7 @@
         <th>E-mail</th>
         <th>Kompetencer</th>
         <th>Kapacitet pr. dag</th>
+        <th>Timepris</th>
         <th>Timer tilbage</th>
         <th>Timer pr. dag</th>
         <th>Belastning</th>
@@ -41,6 +42,7 @@
                   th:text="${skill.name} + (${info.last} ? '' : ', ')">Java, </span>
         </td>
         <td th:text="${workload.employee.dailyCapacity} + ' timer'">7.4 timer</td>
+        <td th:text="${#numbers.formatDecimal(workload.employee.hourlyRate, 1, 0)} + ' kr.'">500 kr.</td>
         <td th:text="${#numbers.formatDecimal(workload.remainingHours, 1, 1)}">6,0</td>
         <td th:text="${#numbers.formatDecimal(workload.dailyHoursNeeded, 1, 1)}">1,2</td>
         <!-- Rød og fed tekst, hvis medarbejderen er overbelastet -->
