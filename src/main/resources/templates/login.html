@@ -11,7 +11,7 @@
 <h2>Log ind</h2>
 
 <!-- Fejlbesked fra EmployeeService, hvis e-mail eller adgangskode er forkert -->
-<p th:if="${error}" th:text="${error}" style="color: red;">Forkert e-mail eller adgangskode</p>
+<p th:if="${error}" th:text="${error}" class="error">Forkert e-mail eller adgangskode</p>
 
 <form th:action="@{/login}" method="post">
     <p>

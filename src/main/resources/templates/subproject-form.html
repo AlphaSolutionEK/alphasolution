@@ -12,7 +12,7 @@
 <h1 th:text="${subProject.subProjectId == 0} ? 'Opret delprojekt' : 'Rediger delprojekt'">Opret delprojekt</h1>
 
 <!-- Fejlbesked fra ProjectService, fx hvis datoerne ligger uden for projektets periode -->
-<p th:if="${error}" th:text="${error}" style="color: red;">Fejlbesked</p>
+<p th:if="${error}" th:text="${error}" class="error">Fejlbesked</p>
 
 <form th:action="@{/subprojects/save}" th:object="${subProject}" method="post">
     <!-- Skjulte felter: hvilket delprojekt det er, og hvilket projekt det hører til -->

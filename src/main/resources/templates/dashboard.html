@@ -45,13 +45,13 @@
         <!-- US 17: Antal opgaver, hvis slutdato er passeret uden at de er færdige. Rød hvis over 0. -->
         <td th:with="overdue=${overview.project.countOverdueTasks(today)}"
             th:text="${overdue}"
-            th:style="${overdue > 0} ? 'color: red; font-weight: bold;' : ''">2</td>
+            th:classappend="${overdue > 0} ? 'overdue'">2</td>
         <!-- US 21: Kun for projektledere og administratorer -->
         <td th:if="${session.employee.manager}"
             th:text="${#numbers.formatDecimal(projectCosts[overview.project.projectId], 1, 'POINT', 0, 'COMMA')} + ' kr.'">21.400 kr.</td>
         <!-- Farven kommer fra ProjectHealth: green, yellow, red eller grey -->
         <td><strong th:text="${overview.health.displayName}"
-                    th:style="'color: ' + ${overview.health.cssClass}">Forsinket</strong></td>
+                    th:class="'badge health-' + ${overview.health.cssClass}">Forsinket</strong></td>
     </tr>
     </tbody>
 </table>

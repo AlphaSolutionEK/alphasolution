@@ -33,7 +33,7 @@
         <td th:text="${employeeTask.task.startDate}">2026-12-01</td>
         <td>
             <span th:text="${employeeTask.task.endDate}">2026-12-05</span>
-            <strong th:if="${employeeTask.task.isOverdue(today)}" style="color: red;"><br>Forsinket</strong>
+            <strong th:if="${employeeTask.task.isOverdue(today)}" class="overdue"><br>Forsinket</strong>
         </td>
         <td th:text="${employeeTask.assignedHours}">4.0</td>
         <td>
