@@ -2,6 +2,7 @@ package ek.alphasolution.smartprojectplanner.controller;
 
 import ek.alphasolution.smartprojectplanner.model.Project;
 import ek.alphasolution.smartprojectplanner.model.Status;
+import ek.alphasolution.smartprojectplanner.service.CostService;
 import ek.alphasolution.smartprojectplanner.service.ProjectService;
 import ek.alphasolution.smartprojectplanner.service.TimelineService;
 import org.springframework.stereotype.Controller;
@@ -21,10 +22,12 @@ public class ProjectController {
 
     private final ProjectService projectService;
     private final TimelineService timelineService;
+    private final CostService costService;
 
-    public ProjectController(ProjectService projectService, TimelineService timelineService) {
+    public ProjectController(ProjectService projectService, TimelineService timelineService, CostService costService) {
         this.projectService = projectService;
         this.timelineService = timelineService;
+        this.costService = costService;
     }
 
     /** US 2: Se projektoversigt. */
@@ -47,6 +50,9 @@ public class ProjectController {
         // US 16: Bjælkerne i tidslinjen og hvor "i dag" ligger
         model.addAttribute("timeline", timelineService.buildTimeline(project, today));
         model.addAttribute("todayPercent", timelineService.todayPercent(project, today));
+        // US 21: Hvad projektet koster, og hvor mange timer der ikke er tildelt nogen endnu
+        model.addAttribute("projectCost", costService.calculateProjectCost(project));
+        model.addAttribute("unassignedHours", costService.calculateUnassignedHours(project));
         return "project-details";
     }
 
