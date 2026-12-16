@@ -2,10 +2,12 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title th:text="${project.name} + ' – Smart Project Planner'">Projekt – Smart Project Planner</title>
 </head>
 <body>
-<p><a th:href="@{/}">← Alle projekter</a></p>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 
 <h1 th:text="${project.name}">Webshop</h1>
 <!-- US 22: Link til den samlede projektrapport -->
@@ -164,5 +166,6 @@
         </tbody>
     </table>
 </div>
+</main>
 </body>
 </html>

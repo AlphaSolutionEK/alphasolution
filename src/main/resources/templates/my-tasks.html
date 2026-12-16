@@ -2,10 +2,12 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Mine opgaver – Smart Project Planner</title>
 </head>
 <body>
-<p><a th:href="@{/}">← Alle projekter</a></p>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 
 <h1>Mine opgaver</h1>
 <p th:text="'Opgaver tildelt ' + ${session.employee.name}">Opgaver tildelt Sara Hansen</p>
@@ -50,5 +52,6 @@
     </tr>
     </tbody>
 </table>
+</main>
 </body>
 </html>
