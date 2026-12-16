@@ -30,9 +30,9 @@
 <div th:if="${session.employee.manager}">
     <a th:href="@{/projects/{id}/edit(id=${project.projectId})}">Rediger projekt</a>
     <!-- Sletning sker med POST, og browseren spørger først om man er sikker -->
-    <form th:action="@{/projects/{id}/delete(id=${project.projectId})}" method="post" style="display: inline;"
+    <form th:action="@{/projects/{id}/delete(id=${project.projectId})}" method="post" class="inline"
           onsubmit="return confirm('Er du sikker? Hele projektet med delprojekter og opgaver bliver slettet.');">
-        <button type="submit">Slet projekt</button>
+        <button type="submit" class="delete">Slet projekt</button>
     </form>
 </div>
 
@@ -76,9 +76,9 @@
     <p th:text="${subProject.startDate} + ' til ' + ${subProject.endDate}">2026-12-01 til 2026-12-10</p>
     <div th:if="${session.employee.manager}">
         <a th:href="@{/subprojects/{id}/edit(id=${subProject.subProjectId})}">Rediger delprojekt</a>
-        <form th:action="@{/subprojects/{id}/delete(id=${subProject.subProjectId})}" method="post" style="display: inline;"
+        <form th:action="@{/subprojects/{id}/delete(id=${subProject.subProjectId})}" method="post" class="inline"
               onsubmit="return confirm('Er du sikker? Delprojektet og alle dets opgaver bliver slettet.');">
-            <button type="submit">Slet delprojekt</button>
+            <button type="submit" class="delete">Slet delprojekt</button>
         </form>
     </div>
 
@@ -105,7 +105,7 @@
             <td>
                 <span th:text="${task.endDate}">2026-12-05</span>
                 <!-- US 17: Slutdatoen er passeret, og der er stadig timer tilbage -->
-                <strong th:if="${task.isOverdue(today)}" style="color: red;"><br>Forsinket</strong>
+                <strong th:if="${task.isOverdue(today)}" class="overdue"><br>Forsinket</strong>
             </td>
             <td>
                 <span th:text="${task.totalHours}">10</span>
@@ -133,7 +133,7 @@
                         </span>
                         <!-- US 15: Samme status-dropdown som ved opgaverne -->
                         <form th:action="@{/tasks/{taskId}/subtasks/{id}/status(taskId=${task.taskId}, id=${subTask.subTaskId})}"
-                              method="post" style="display: inline;">
+                              method="post" class="inline">
                             <select name="status">
                                 <option th:each="status : ${statuses}"
                                         th:value="${status}"
@@ -145,9 +145,9 @@
                         <th:block th:if="${session.employee.manager}">
                             <a th:href="@{/tasks/{taskId}/subtasks/{id}/edit(taskId=${task.taskId}, id=${subTask.subTaskId})}">Rediger</a>
                             <form th:action="@{/tasks/{taskId}/subtasks/{id}/delete(taskId=${task.taskId}, id=${subTask.subTaskId})}"
-                                  method="post" style="display: inline;"
+                                  method="post" class="inline"
                                   onsubmit="return confirm('Er du sikker på, at du vil slette delopgaven?');">
-                                <button type="submit">Slet</button>
+                                <button type="submit" class="delete">Slet</button>
                             </form>
                         </th:block>
                     </li>
@@ -157,9 +157,9 @@
             <td th:if="${session.employee.manager}">
                 <a th:href="@{/tasks/{id}/assignments(id=${task.taskId})}">Medarbejdere</a>
                 <a th:href="@{/tasks/{id}/edit(id=${task.taskId})}">Rediger</a>
-                <form th:action="@{/tasks/{id}/delete(id=${task.taskId})}" method="post" style="display: inline;"
+                <form th:action="@{/tasks/{id}/delete(id=${task.taskId})}" method="post" class="inline"
                       onsubmit="return confirm('Er du sikker? Opgaven og dens delopgaver bliver slettet.');">
-                    <button type="submit">Slet</button>
+                    <button type="submit" class="delete">Slet</button>
                 </form>
             </td>
         </tr>

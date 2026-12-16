@@ -12,7 +12,7 @@
 <h1 th:text="${employee.employeeId == 0} ? 'Opret medarbejder' : 'Rediger medarbejder'">Opret medarbejder</h1>
 
 <!-- Fejlbesked fra EmployeeService, fx ugyldig e-mail eller e-mail der allerede er i brug -->
-<p th:if="${error}" th:text="${error}" style="color: red;">Fejlbesked</p>
+<p th:if="${error}" th:text="${error}" class="error">Fejlbesked</p>
 
 <form th:action="@{/employees/save}" th:object="${employee}" method="post">
     <input type="hidden" th:field="*{employeeId}">

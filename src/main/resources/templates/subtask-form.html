@@ -13,7 +13,7 @@
 <p>Under opgaven: <strong th:text="${task.name}">Login System</strong></p>
 
 <!-- Fejlbesked fra TaskService, fx hvis timerne er 0 eller mindre -->
-<p th:if="${error}" th:text="${error}" style="color: red;">Fejlbesked</p>
+<p th:if="${error}" th:text="${error}" class="error">Fejlbesked</p>
 
 <form th:action="${subTask == null}
                  ? @{/tasks/{id}/subtasks/new(id=${task.taskId})}

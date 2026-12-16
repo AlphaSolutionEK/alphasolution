@@ -12,7 +12,7 @@
 <h1 th:text="${task.taskId == 0} ? 'Opret opgave' : 'Rediger opgave'">Opret opgave</h1>
 
 <!-- Fejlbesked fra TaskService, fx forkerte datoer eller negative timer -->
-<p th:if="${error}" th:text="${error}" style="color: red;">Fejlbesked</p>
+<p th:if="${error}" th:text="${error}" class="error">Fejlbesked</p>
 
 <form th:action="@{/tasks/save}" th:object="${task}" method="post">
     <!-- Skjulte felter: hvilken opgave det er, hvilket delprojekt den hører til, og dens status -->
@@ -32,7 +32,7 @@
         <input type="number" id="estimatedHours" th:field="*{estimatedHours}" min="0" step="0.5" required>
         <!-- Har opgaven delopgaver, bruges deres timer, og feltet ovenfor har ingen effekt (TC-04) -->
         <br th:if="${task.hasSubTasks()}">
-        <small th:if="${task.hasSubTasks()}" style="color: #b35c00;"
+        <small th:if="${task.hasSubTasks()}" class="note"
                th:text="'Bemærk: Opgaven har delopgaver, så dens timer er summen af dem (' + ${task.totalHours}
                         + ' timer). Tilføj eller slet delopgaver for at ændre timerne.'">
             Bemærk: Opgaven har delopgaver ...
