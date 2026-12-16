@@ -8,6 +8,8 @@
 <p><a th:href="@{/}">← Alle projekter</a></p>
 
 <h1 th:text="${project.name}">Webshop</h1>
+<!-- US 22: Link til den samlede projektrapport -->
+<p><a th:href="@{/projects/{id}/report(id=${project.projectId})}">Se projektrapport</a></p>
 <p th:text="${project.description}">Beskrivelse</p>
 <p>
     <span th:text="${project.startDate} + ' til ' + ${project.endDate}">2026-12-01 til 2026-12-16</span> ·
