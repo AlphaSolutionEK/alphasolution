@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import java.time.LocalDate;
 //
 /**
  * Håndterer siderne for projekter.
@@ -36,6 +38,8 @@ public class ProjectController {
         model.addAttribute("project", project);
         // Mulighederne i status-dropdownen: Ikke startet, I gang, Færdig (US 15)
         model.addAttribute("statuses", Status.values());
+        // Dagens dato bruges til at finde forsinkede opgaver (US 17) og til tidslinjen (US 16)
+        model.addAttribute("today", LocalDate.now());
         return "project-details";
     }
 

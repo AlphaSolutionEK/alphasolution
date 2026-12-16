@@ -60,7 +60,11 @@
         <tr th:each="task : ${subProject.tasks}">
             <td th:text="${task.name}">Login System</td>
             <td th:text="${task.startDate}">2026-12-01</td>
-            <td th:text="${task.endDate}">2026-12-05</td>
+            <td>
+                <span th:text="${task.endDate}">2026-12-05</span>
+                <!-- US 17: Slutdatoen er passeret, og der er stadig timer tilbage -->
+                <strong th:if="${task.isOverdue(today)}" style="color: red;"><br>Forsinket</strong>
+            </td>
             <td>
                 <span th:text="${task.totalHours}">10</span>
                 <!-- Har opgaven delopgaver, er timerne summen af dem (ikke opgavens eget estimat) -->
