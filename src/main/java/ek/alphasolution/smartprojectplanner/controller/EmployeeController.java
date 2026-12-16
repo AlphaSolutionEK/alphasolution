@@ -1,6 +1,7 @@
 package ek.alphasolution.smartprojectplanner.controller;
 
 import ek.alphasolution.smartprojectplanner.model.Employee;
+import ek.alphasolution.smartprojectplanner.model.Role;
 import ek.alphasolution.smartprojectplanner.model.Skill;
 import ek.alphasolution.smartprojectplanner.service.AssignmentService;
 import ek.alphasolution.smartprojectplanner.service.EmployeeService;
@@ -40,7 +41,9 @@ public class EmployeeController {
     /** US 20: Vis en tom formular til en ny medarbejder. */
     @GetMapping("/employees/new")
     public String showCreateEmployeeForm(Model model) {
-        return showForm(new Employee(), new ArrayList<>(), null, model);
+        Employee employee = new Employee();
+        employee.setRole(Role.EMPLOYEE); // nye medarbejdere starter som almindelig medarbejder
+        return showForm(employee, new ArrayList<>(), null, model);
     }
 
     /** US 20: Vis formularen udfyldt med en eksisterende medarbejder. */
@@ -85,6 +88,7 @@ public class EmployeeController {
     private String showForm(Employee employee, List<Integer> selectedSkillIds, String error, Model model) {
         model.addAttribute("employee", employee);
         model.addAttribute("skills", employeeService.getAllSkills());
+        model.addAttribute("roles", Role.values());
         model.addAttribute("selectedSkillIds", selectedSkillIds);
         model.addAttribute("error", error);
         return "employee-form";

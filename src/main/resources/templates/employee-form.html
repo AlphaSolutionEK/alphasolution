@@ -26,6 +26,22 @@
         <input type="number" id="dailyCapacity" th:field="*{dailyCapacity}" min="0.5" max="24" step="0.1" required>
     </p>
 
+    <!-- US 19: Rollen bestemmer hvad medarbejderen må, når den er logget ind -->
+    <p>
+        <label for="role">Rolle</label><br>
+        <select id="role" th:field="*{role}">
+            <option th:each="role : ${roles}" th:value="${role}" th:text="${role.displayName}">Medarbejder</option>
+        </select>
+    </p>
+    <p>
+        <label for="password">Adgangskode</label><br>
+        <!-- Adgangskoden vises aldrig i formularen. Lades feltet tomt ved redigering, beholdes den gamle. -->
+        <input type="password" id="password" name="password" maxlength="100"
+               th:required="${employee.employeeId == 0}">
+        <br>
+        <small th:if="${employee.employeeId != 0}">Lad feltet være tomt for at beholde den nuværende adgangskode.</small>
+    </p>
+
     <!-- US 13: Kompetencer. Afkrydsede felter sendes som en liste af skillIds. -->
     <p>Kompetencer</p>
     <p th:each="skill : ${skills}">
