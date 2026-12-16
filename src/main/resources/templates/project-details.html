@@ -8,6 +8,7 @@
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
 <main>
+<p class="back"><a th:href="@{/}">← Tilbage til projektoversigten</a></p>
 
 <h1 th:text="${project.name}">Webshop</h1>
 <!-- US 22: Link til den samlede projektrapport -->
