@@ -2,9 +2,12 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Delopgave – Smart Project Planner</title>
 </head>
 <body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 <!-- Samme formular bruges til at oprette (subTask er null) og redigere (subTask findes) -->
 <h1 th:text="${subTask == null} ? 'Opret delopgave' : 'Rediger delopgave'">Opret delopgave</h1>
 <p>Under opgaven: <strong th:text="${task.name}">Login System</strong></p>
@@ -29,5 +32,6 @@
     <button type="submit">Gem</button>
     <a th:href="@{/projects/{id}(id=${projectId})}">Annuller</a>
 </form>
+</main>
 </body>
 </html>

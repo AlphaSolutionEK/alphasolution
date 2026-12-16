@@ -2,9 +2,12 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Projekt – Smart Project Planner</title>
 </head>
 <body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 <!-- Samme formular bruges til at oprette (id = 0) og redigere (id > 0) -->
 <h1 th:text="${project.projectId == 0} ? 'Opret projekt' : 'Rediger projekt'">Opret projekt</h1>
 
@@ -34,5 +37,6 @@
     <button type="submit">Gem</button>
     <a th:href="@{/}">Annuller</a>
 </form>
+</main>
 </body>
 </html>

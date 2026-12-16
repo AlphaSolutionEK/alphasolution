@@ -2,10 +2,12 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Dashboard – Smart Project Planner</title>
 </head>
 <body>
-<p><a th:href="@{/}">← Alle projekter</a></p>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 
 <h1>Dashboard</h1>
 <p>Beregnet fra i dag: <strong th:text="${today}">2026-12-16</strong></p>
@@ -53,5 +55,6 @@
     </tr>
     </tbody>
 </table>
+</main>
 </body>
 </html>

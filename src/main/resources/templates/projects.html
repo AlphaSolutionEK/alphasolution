@@ -1,27 +1,18 @@
 <!DOCTYPE html>
-//
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Projekter – Smart Project Planner</title>
 </head>
 <body>
-<!-- US 19: Hvem er logget ind (medarbejderen ligger i sessionen) -->
-<p>
-    Logget ind som <strong th:text="${session.employee.name}">Thomas Jensen</strong>
-    (<span th:text="${session.employee.role.displayName}">Projektleder</span>) ·
-    <a th:href="@{/logout}">Log ud</a>
-</p>
-
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 <h1>Projekter</h1>
 
-<p>
-    <!-- Opret projekt og Medarbejdere vises kun for projektledere og administratorer -->
-    <a th:if="${session.employee.manager}" th:href="@{/projects/new}">+ Opret projekt ·</a>
-    <a th:href="@{/my-tasks}">Mine opgaver</a> ·
-    <a th:href="@{/dashboard}">Dashboard (dagligt timebehov)</a>
-    <a th:if="${session.employee.manager}" th:href="@{/employees}">· Medarbejdere</a>
-</p>
+<!-- Opret projekt vises kun for projektledere og administratorer (US 19).
+     Links til Mine opgaver, Dashboard og Medarbejdere ligger i menuen øverst. -->
+<p th:if="${session.employee.manager}"><a th:href="@{/projects/new}">+ Opret projekt</a></p>
 
 <p th:if="${#lists.isEmpty(projects)}">Der er ingen projekter endnu.</p>
 
@@ -49,5 +40,6 @@
     </tr>
     </tbody>
 </table>
+</main>
 </body>
 </html>

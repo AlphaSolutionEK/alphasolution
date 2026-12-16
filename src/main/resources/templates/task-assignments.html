@@ -2,9 +2,12 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Medarbejdere på opgave – Smart Project Planner</title>
 </head>
 <body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 <p><a th:href="@{/projects/{id}(id=${projectId})}">← Tilbage til projektet</a></p>
 
 <h1 th:text="'Medarbejdere på: ' + ${task.name}">Medarbejdere på: Login System</h1>
@@ -60,5 +63,6 @@
     <input type="number" id="hours" name="hours" min="0.5" step="0.5" required>
     <button type="submit">Tildel</button>
 </form>
+</main>
 </body>
 </html>

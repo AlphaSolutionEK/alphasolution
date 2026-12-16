@@ -2,17 +2,12 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title th:text="'Projektrapport – ' + ${project.name}">Projektrapport – Webshop</title>
-    <!-- Når man printer, skjules knapperne, så kun selve rapporten kommer med -->
-    <style>
-        @media print {
-            .no-print { display: none; }
-        }
-        table { border-collapse: collapse; margin-bottom: 16px; }
-        th, td { border: 1px solid #999999; padding: 4px 8px; text-align: left; vertical-align: top; }
-    </style>
 </head>
 <body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 <p class="no-print">
     <a th:href="@{/projects/{id}(id=${project.projectId})}">← Tilbage til projektet</a> ·
     <!-- window.print() åbner browserens print-vindue. Vælg "Gem som PDF" for at få en PDF-fil. -->
@@ -92,5 +87,6 @@
         </tbody>
     </table>
 </div>
+</main>
 </body>
 </html>
