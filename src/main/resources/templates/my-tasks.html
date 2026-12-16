@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mine opgaver – Smart Project Planner</title>
+</head>
+<body>
+<p><a th:href="@{/}">← Alle projekter</a></p>
+
+<h1>Mine opgaver</h1>
+<p th:text="'Opgaver tildelt ' + ${session.employee.name}">Opgaver tildelt Sara Hansen</p>
+
+<p th:if="${#lists.isEmpty(employeeTasks)}">Du er ikke tildelt nogen opgaver.</p>
+
+<table th:unless="${#lists.isEmpty(employeeTasks)}">
+    <thead>
+    <tr>
+        <th>Opgave</th>
+        <th>Projekt</th>
+        <th>Start</th>
+        <th>Slut</th>
+        <th>Mine timer</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="employeeTask : ${employeeTasks}">
+        <td th:text="${employeeTask.task.name}">Login System</td>
+        <td><a th:href="@{/projects/{id}(id=${employeeTask.projectId})}"
+               th:text="${employeeTask.projectName}">Webshop</a></td>
+        <td th:text="${employeeTask.task.startDate}">2026-12-01</td>
+        <td th:text="${employeeTask.task.endDate}">2026-12-05</td>
+        <td th:text="${employeeTask.assignedHours}">4.0</td>
+        <td>
+            <!-- US 15: Medarbejderen kan selv opdatere status. returnTo sender en tilbage til denne side. -->
+            <form th:action="@{/tasks/{id}/status(id=${employeeTask.task.taskId})}" method="post">
+                <input type="hidden" name="returnTo" value="my-tasks">
+                <select name="status">
+                    <option th:each="status : ${statuses}"
+                            th:value="${status}"
+                            th:text="${status.displayName}"
+                            th:selected="${status == employeeTask.task.status}">I gang</option>
+                </select>
+                <button type="submit">Gem</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

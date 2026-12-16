@@ -71,9 +71,14 @@ public class TaskController {
 
     /** US 15: Skift status på en opgave, fx fra "I gang" til "Færdig". */
     @PostMapping("/tasks/{taskId}/status")
-    public String updateTaskStatus(@PathVariable int taskId, @RequestParam Status status) {
+    public String updateTaskStatus(@PathVariable int taskId, @RequestParam Status status,
+                                   @RequestParam(required = false) String returnTo) {
         int projectId = findProjectId(taskService.getTask(taskId).getSubProjectId());
         taskService.updateTaskStatus(taskId, status);
+        // Kommer man fra "Mine opgaver" (US 18), sendes man tilbage dertil
+        if ("my-tasks".equals(returnTo)) {
+            return "redirect:/my-tasks";
+        }
         return "redirect:/projects/" + projectId;
     }
 
