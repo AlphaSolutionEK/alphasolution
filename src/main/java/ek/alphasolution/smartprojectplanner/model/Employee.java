@@ -35,6 +35,11 @@ public class Employee {
         return role == Role.PROJECT_MANAGER;
     }
 
+    /** US 19: Projektledere og administratorer må oprette, redigere og slette. */
+    public boolean isManager() {
+        return isAdmin() || isProjectManager();
+    }
+
 
     public int getEmployeeId() { return employeeId; }
     public void setEmployeeId(int employeeId) { this.employeeId = employeeId; }
