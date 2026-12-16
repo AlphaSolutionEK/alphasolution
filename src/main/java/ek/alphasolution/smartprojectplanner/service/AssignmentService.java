@@ -3,6 +3,7 @@ package ek.alphasolution.smartprojectplanner.service;
 import ek.alphasolution.smartprojectplanner.model.*;
 import ek.alphasolution.smartprojectplanner.repository.AssignmentRepository;
 import ek.alphasolution.smartprojectplanner.repository.EmployeeRepository;
+import ek.alphasolution.smartprojectplanner.repository.ProjectRepository;
 import ek.alphasolution.smartprojectplanner.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
@@ -19,16 +20,44 @@ public class AssignmentService {
     private final AssignmentRepository assignmentRepository;
     private final TaskRepository taskRepository;
     private final EmployeeRepository employeeRepository;
+    private final ProjectRepository projectRepository;
 
     public AssignmentService(AssignmentRepository assignmentRepository, TaskRepository taskRepository,
-                             EmployeeRepository employeeRepository) {
+                             EmployeeRepository employeeRepository, ProjectRepository projectRepository) {
         this.assignmentRepository = assignmentRepository;
         this.taskRepository = taskRepository;
         this.employeeRepository = employeeRepository;
+        this.projectRepository = projectRepository;
     }
 
     public List<Assignment> getAssignmentsForTask(int taskId) {
         return assignmentRepository.findByTaskId(taskId);
+    }
+
+    /**
+     * US 18: Alle opgaver, medarbejderen er tildelt, med projektnavn og tildelte timer.
+     * Vej gennem databasen: tildeling → opgave → delprojekt → projekt.
+     */
+    public List<EmployeeTask> getTasksForEmployee(int employeeId) {
+        List<EmployeeTask> result = new ArrayList<>();
+        for (Assignment assignment : assignmentRepository.findByEmployeeId(employeeId)) {
+            Task task = taskRepository.findById(assignment.getTaskId()).orElse(null);
+            if (task == null) {
+                continue; // opgaven er slettet
+            }
+            task.setSubTasks(taskRepository.findSubTasksByTaskId(task.getTaskId()));
+
+            SubProject subProject = projectRepository.findSubProjectById(task.getSubProjectId()).orElse(null);
+            if (subProject == null) {
+                continue;
+            }
+            Project project = projectRepository.findById(subProject.getProjectId()).orElse(null);
+            if (project == null) {
+                continue;
+            }
+            result.add(new EmployeeTask(task, project.getProjectId(), project.getName(), assignment.getAssignedHours()));
+        }
+        return result;
     }
 
     /**
