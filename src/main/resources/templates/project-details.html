@@ -28,6 +28,36 @@
 
 <p th:if="${#lists.isEmpty(project.subProjects)}">Projektet har ingen delprojekter endnu.</p>
 
+<!-- US 16: Tidslinje (simpelt Gantt-diagram). Hver bjælke placeres med left og width i procent af projektets periode. -->
+<div th:unless="${#lists.isEmpty(timeline)}">
+    <h2>Tidslinje</h2>
+    <p>
+        <small>
+            <span th:text="${project.startDate}">2026-12-01</span> til <span th:text="${project.endDate}">2026-12-16</span> ·
+            <span style="color: #555555;">■</span> delprojekt ·
+            <span style="color: steelblue;">■</span> opgave ·
+            <span style="color: green;">■</span> færdig ·
+            <span style="color: red;">■</span> forsinket ·
+            <span>|</span> i dag
+        </small>
+    </p>
+    <div th:each="bar : ${timeline}" style="display: flex; align-items: center; margin-bottom: 4px;">
+        <!-- Navnet til venstre. Delprojekter med fed, opgaver lidt rykket ind. -->
+        <div style="width: 200px;"
+             th:style="${bar.subProject} ? 'width: 200px; font-weight: bold;' : 'width: 200px; padding-left: 15px;'"
+             th:text="${bar.name}">Login System</div>
+        <!-- Det grå spor er hele projektets periode. Bjælken og i dag-stregen placeres inde i det. -->
+        <div style="position: relative; flex: 1; height: 18px; background: #eeeeee;">
+            <div style="position: absolute; top: 0; height: 18px;"
+                 th:style="'position: absolute; top: 0; height: 18px; left: ' + ${bar.leftPercent} + '%; width: '
+                           + ${bar.widthPercent} + '%; background: ' + ${bar.color} + ';'"></div>
+            <div th:if="${todayPercent >= 0}"
+                 th:style="'position: absolute; top: -2px; height: 22px; width: 2px; background: black; left: '
+                           + ${todayPercent} + '%;'"></div>
+        </div>
+    </div>
+</div>
+
 <!-- Ét afsnit for hvert delprojekt, med en tabel over dets opgaver -->
 <div th:each="subProject : ${project.subProjects}">
     <h2 th:text="${subProject.name} + ' (' + ${subProject.totalHours} + ' timer)'">Backend (26 timer)</h2>
