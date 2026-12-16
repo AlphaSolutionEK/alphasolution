@@ -33,12 +33,13 @@ VALUES
     (5, 5, 'Create SQL Script', 8.00, 'NOT_STARTED');
 
 
-INSERT INTO employee (id, name, email, daily_capacity)
+-- Testbrugere. Alle har adgangskoden 1234 (kun testdata).
+INSERT INTO employee (id, name, email, daily_capacity, password, role)
 VALUES
-    (1, 'Thomas Jensen', 'thomas@example.com', 7.40),
-    (2, 'Sara Hansen', 'sara@example.com', 7.40),
-    (3, 'Adam Nielsen', 'adam@example.com', 6.00),
-    (4, 'Maria Olsen', 'maria@example.com', 4.00);
+    (1, 'Thomas Jensen', 'thomas@example.com', 7.40, '1234', 'PROJECT_MANAGER'),
+    (2, 'Sara Hansen', 'sara@example.com', 7.40, '1234', 'EMPLOYEE'),
+    (3, 'Adam Nielsen', 'adam@example.com', 6.00, '1234', 'EMPLOYEE'),
+    (4, 'Maria Olsen', 'maria@example.com', 4.00, '1234', 'ADMIN');
 
 
 INSERT INTO skill (id, name)

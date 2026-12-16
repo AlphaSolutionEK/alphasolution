@@ -73,6 +73,10 @@ CREATE TABLE employee (
                           name VARCHAR(100) NOT NULL,
                           email VARCHAR(100) NOT NULL UNIQUE,
                           daily_capacity DECIMAL(4,2) NOT NULL DEFAULT 7.40,
+                          password VARCHAR(100) NOT NULL,
+                          role VARCHAR(20) NOT NULL DEFAULT 'EMPLOYEE',
+
+                          CHECK (role IN ('ADMIN', 'PROJECT_MANAGER', 'EMPLOYEE')),
 
                           CHECK (daily_capacity >= 0 AND daily_capacity <= 24)
 );
