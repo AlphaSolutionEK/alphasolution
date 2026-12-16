@@ -73,96 +73,95 @@
 <!-- Ét afsnit for hvert delprojekt, med en tabel over dets opgaver -->
 <div th:each="subProject : ${project.subProjects}">
     <h2 th:text="${subProject.name} + ' (' + ${subProject.totalHours} + ' timer)'">Backend (26 timer)</h2>
-    <p th:text="${subProject.startDate} + ' til ' + ${subProject.endDate}">2026-12-01 til 2026-12-10</p>
-    <div th:if="${session.employee.manager}">
-        <a th:href="@{/subprojects/{id}/edit(id=${subProject.subProjectId})}">Rediger delprojekt</a>
-        <form th:action="@{/subprojects/{id}/delete(id=${subProject.subProjectId})}" method="post" class="inline"
-              onsubmit="return confirm('Er du sikker? Delprojektet og alle dets opgaver bliver slettet.');">
-            <button type="submit" class="delete">Slet delprojekt</button>
-        </form>
-    </div>
-
-    <p th:if="${session.employee.manager}"><a th:href="@{/subprojects/{id}/tasks/new(id=${subProject.subProjectId})}">+ Tilføj opgave</a></p>
+    <p>
+        <span th:text="${subProject.startDate} + ' til ' + ${subProject.endDate}">2026-12-01 til 2026-12-10</span>
+        <!-- US 19: Knapperne vises kun for projektledere og administratorer -->
+        <span th:if="${session.employee.manager}" class="actions">
+            · <a th:href="@{/subprojects/{subProjectId}/tasks/new(subProjectId=${subProject.subProjectId})}">+ Tilføj opgave</a>
+            · <a th:href="@{/subprojects/{id}/edit(id=${subProject.subProjectId})}">Rediger delprojekt</a>
+            · <form th:action="@{/subprojects/{id}/delete(id=${subProject.subProjectId})}" method="post" class="inline"
+                    onsubmit="return confirm('Er du sikker? Delprojektet og alle dets opgaver bliver slettet.');">
+                <button type="submit" class="delete">Slet delprojekt</button>
+            </form>
+        </span>
+    </p>
 
     <p th:if="${#lists.isEmpty(subProject.tasks)}">Ingen opgaver endnu.</p>
 
+    <!-- Hver opgave har sin egen række, og dens delopgaver står i rækker lige under (rykket ind) -->
     <table th:unless="${#lists.isEmpty(subProject.tasks)}">
         <thead>
         <tr>
             <th>Opgave</th>
-            <th>Start</th>
-            <th>Slut</th>
+            <th>Periode</th>
             <th>Timer</th>
             <th>Status</th>
-            <th>Delopgaver</th>
             <th th:if="${session.employee.manager}"></th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="task : ${subProject.tasks}">
-            <td th:text="${task.name}">Login System</td>
-            <td th:text="${task.startDate}">2026-12-01</td>
-            <td>
-                <span th:text="${task.endDate}">2026-12-05</span>
-                <!-- US 17: Slutdatoen er passeret, og der er stadig timer tilbage -->
-                <strong th:if="${task.isOverdue(today)}" class="overdue"><br>Forsinket</strong>
-            </td>
-            <td>
-                <span th:text="${task.totalHours}">10</span>
-                <!-- Har opgaven delopgaver, er timerne summen af dem (ikke opgavens eget estimat) -->
-                <br th:if="${task.hasSubTasks()}">
-                <small th:if="${task.hasSubTasks()}">(sum af delopgaver)</small>
-            </td>
-            <td>
-                <!-- US 15: Vælg ny status og tryk Gem. Den nuværende status er valgt på forhånd. -->
-                <form th:action="@{/tasks/{id}/status(id=${task.taskId})}" method="post">
-                    <select name="status">
-                        <option th:each="status : ${statuses}"
-                                th:value="${status}"
-                                th:text="${status.displayName}"
-                                th:selected="${status == task.status}">I gang</option>
-                    </select>
-                    <button type="submit">Gem</button>
-                </form>
-            </td>
-            <td>
-                <ul th:unless="${#lists.isEmpty(task.subTasks)}">
-                    <li th:each="subTask : ${task.subTasks}">
-                        <span th:text="${subTask.name} + ' (' + ${subTask.estimatedHours} + ' timer)'">
-                            Create Controller (3 timer)
-                        </span>
-                        <!-- US 15: Samme status-dropdown som ved opgaverne -->
-                        <form th:action="@{/tasks/{taskId}/subtasks/{id}/status(taskId=${task.taskId}, id=${subTask.subTaskId})}"
-                              method="post" class="inline">
-                            <select name="status">
-                                <option th:each="status : ${statuses}"
-                                        th:value="${status}"
-                                        th:text="${status.displayName}"
-                                        th:selected="${status == subTask.status}">I gang</option>
-                            </select>
-                            <button type="submit">Gem</button>
-                        </form>
-                        <th:block th:if="${session.employee.manager}">
-                            <a th:href="@{/tasks/{taskId}/subtasks/{id}/edit(taskId=${task.taskId}, id=${subTask.subTaskId})}">Rediger</a>
-                            <form th:action="@{/tasks/{taskId}/subtasks/{id}/delete(taskId=${task.taskId}, id=${subTask.subTaskId})}"
-                                  method="post" class="inline"
-                                  onsubmit="return confirm('Er du sikker på, at du vil slette delopgaven?');">
-                                <button type="submit" class="delete">Slet</button>
-                            </form>
-                        </th:block>
-                    </li>
-                </ul>
-                <a th:if="${session.employee.manager}" th:href="@{/tasks/{id}/subtasks/new(id=${task.taskId})}">+ Tilføj delopgave</a>
-            </td>
-            <td th:if="${session.employee.manager}">
-                <a th:href="@{/tasks/{id}/assignments(id=${task.taskId})}">Medarbejdere</a>
-                <a th:href="@{/tasks/{id}/edit(id=${task.taskId})}">Rediger</a>
-                <form th:action="@{/tasks/{id}/delete(id=${task.taskId})}" method="post" class="inline"
-                      onsubmit="return confirm('Er du sikker? Opgaven og dens delopgaver bliver slettet.');">
-                    <button type="submit" class="delete">Slet</button>
-                </form>
-            </td>
-        </tr>
+        <!-- th:block laver ingen HTML selv. Den bruges til at gentage opgavens række + delopgavernes rækker -->
+        <th:block th:each="task : ${subProject.tasks}">
+            <tr class="task-row">
+                <td th:text="${task.name}">Login System</td>
+                <td>
+                    <span th:text="${task.startDate} + ' til ' + ${task.endDate}">2026-12-01 til 2026-12-05</span>
+                    <!-- US 17: Slutdatoen er passeret, og der er stadig timer tilbage -->
+                    <strong th:if="${task.isOverdue(today)}" class="overdue"><br>Forsinket</strong>
+                </td>
+                <td>
+                    <span th:text="${task.totalHours}">10</span>
+                    <!-- Har opgaven delopgaver, er timerne summen af dem (ikke opgavens eget estimat) -->
+                    <small th:if="${task.hasSubTasks()}"><br>(sum af delopgaver)</small>
+                </td>
+                <td>
+                    <!-- US 15: Status gemmes, så snart man vælger en ny i listen (onchange sender formularen) -->
+                    <form th:action="@{/tasks/{id}/status(id=${task.taskId})}" method="post">
+                        <select name="status" onchange="this.form.submit()">
+                            <option th:each="status : ${statuses}"
+                                    th:value="${status}"
+                                    th:text="${status.displayName}"
+                                    th:selected="${status == task.status}">I gang</option>
+                        </select>
+                    </form>
+                </td>
+                <td th:if="${session.employee.manager}" class="actions">
+                    <a th:href="@{/tasks/{id}/assignments(id=${task.taskId})}">Medarbejdere</a> ·
+                    <a th:href="@{/tasks/{id}/subtasks/new(id=${task.taskId})}">+ Delopgave</a> ·
+                    <a th:href="@{/tasks/{id}/edit(id=${task.taskId})}">Rediger</a> ·
+                    <form th:action="@{/tasks/{id}/delete(id=${task.taskId})}" method="post" class="inline"
+                          onsubmit="return confirm('Er du sikker? Opgaven og dens delopgaver bliver slettet.');">
+                        <button type="submit" class="delete">Slet</button>
+                    </form>
+                </td>
+            </tr>
+
+            <tr th:each="subTask : ${task.subTasks}" class="subtask-row">
+                <td th:text="'↳ ' + ${subTask.name}">↳ Create Controller</td>
+                <td></td>
+                <td th:text="${subTask.estimatedHours}">3</td>
+                <td>
+                    <!-- US 15: Samme status-liste som ved opgaverne -->
+                    <form th:action="@{/tasks/{taskId}/subtasks/{id}/status(taskId=${task.taskId}, id=${subTask.subTaskId})}"
+                          method="post">
+                        <select name="status" onchange="this.form.submit()">
+                            <option th:each="status : ${statuses}"
+                                    th:value="${status}"
+                                    th:text="${status.displayName}"
+                                    th:selected="${status == subTask.status}">I gang</option>
+                        </select>
+                    </form>
+                </td>
+                <td th:if="${session.employee.manager}" class="actions">
+                    <a th:href="@{/tasks/{taskId}/subtasks/{id}/edit(taskId=${task.taskId}, id=${subTask.subTaskId})}">Rediger</a> ·
+                    <form th:action="@{/tasks/{taskId}/subtasks/{id}/delete(taskId=${task.taskId}, id=${subTask.subTaskId})}"
+                          method="post" class="inline"
+                          onsubmit="return confirm('Er du sikker på, at du vil slette delopgaven?');">
+                        <button type="submit" class="delete">Slet</button>
+                    </form>
+                </td>
+            </tr>
+        </th:block>
         </tbody>
     </table>
 </div>

@@ -188,6 +188,41 @@ button.delete {
 .health-red    { background: var(--red); }
 .health-grey   { background: var(--grey); }
 
+/* ---------- Opgaver og delopgaver på projektsiden ---------- */
+/* Opgaven står med fed skrift og en tydelig streg over */
+.task-row td {
+    border-top: 2px solid var(--border);
+    font-weight: 600;
+}
+
+/* Delopgaverne står lidt mindre og grå lige under deres opgave */
+.subtask-row td {
+    background: #fafbfc;
+    color: var(--muted);
+    font-size: 14px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.subtask-row td:first-child {
+    padding-left: 28px;
+}
+
+/* Rediger, Slet osv. står som små links, så tabellen ikke bliver rodet */
+.actions {
+    font-size: 13px;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+/* Slet-knappen ligner et rødt link i stedet for en stor knap */
+.actions button.delete {
+    padding: 0;
+    background: none;
+    color: var(--red);
+    font-size: 13px;
+    text-decoration: underline;
+}
+
 /* ---------- Login-siden ---------- */
 .login {
     max-width: 380px;

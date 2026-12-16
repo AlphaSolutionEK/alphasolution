@@ -40,13 +40,12 @@
             <!-- US 15: Medarbejderen kan selv opdatere status. returnTo sender en tilbage til denne side. -->
             <form th:action="@{/tasks/{id}/status(id=${employeeTask.task.taskId})}" method="post">
                 <input type="hidden" name="returnTo" value="my-tasks">
-                <select name="status">
+                <select name="status" onchange="this.form.submit()">
                     <option th:each="status : ${statuses}"
                             th:value="${status}"
                             th:text="${status.displayName}"
                             th:selected="${status == employeeTask.task.status}">I gang</option>
                 </select>
-                <button type="submit">Gem</button>
             </form>
         </td>
     </tr>
