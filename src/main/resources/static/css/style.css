@@ -245,3 +245,9 @@ button.delete {
         box-shadow: none;
     }
 }
+
+/* ---------- Tilbage-link øverst på en side ---------- */
+.back {
+    margin-top: 0;
+    font-size: 14px;
+}
