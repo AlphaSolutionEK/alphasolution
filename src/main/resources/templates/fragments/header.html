@@ -4,7 +4,7 @@
 <!-- Fælles menu øverst på alle sider. Hentes ind med th:replace="~{fragments/header :: header}".
      Så skal menuen kun rettes ét sted. -->
 <nav class="header no-print" th:fragment="header">
-    <span class="logo">Smart Project Planner</span>
+    <span class="logo"><span class="logo-mark">◆</span> Smart Project Planner</span>
     <a th:href="@{/}">Projekter</a>
     <a th:href="@{/my-tasks}">Mine opgaver</a>
     <a th:href="@{/dashboard}">Dashboard</a>

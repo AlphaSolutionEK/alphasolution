@@ -3,46 +3,75 @@
 
 /* ---------- Farver, så de kun skal ændres ét sted ---------- */
 :root {
-    --primary: #1f4e79;      /* mørkeblå: menu, knapper og overskrifter */
-    --primary-light: #e8f0f8;
-    --border: #d0d7de;
-    --text: #222222;
-    --muted: #666666;
-    --red: #c62828;
-    --green: #2e7d32;
-    --yellow: #f9a825;
-    --grey: #757575;
+    --primary: #3b4fd8;       /* indigo: knapper, links og overskrifter */
+    --primary-dark: #1e2a78;  /* mørk indigo: menuen */
+    --primary-light: #eef1ff;
+    --accent: #7c5cff;        /* lilla: bruges i farveovergange */
+    --border: #e3e7ef;
+    --text: #1c2233;
+    --muted: #6b7489;
+    --background: #f4f6fb;
+    --red: #e5484d;
+    --green: #30a46c;
+    --yellow: #f5b000;
+    --grey: #8b93a7;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(30, 42, 120, 0.08), 0 2px 6px rgba(30, 42, 120, 0.05);
 }
 
 /* ---------- Grundlæggende ---------- */
 body {
     margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
     color: var(--text);
-    background: #f5f7fa;
-    line-height: 1.5;
+    background: var(--background);
+    line-height: 1.6;
 }
 
-/* Indholdet står i en hvid boks i midten af siden */
+/* Indholdet står i et hvidt "kort" i midten af siden */
 main {
-    max-width: 1100px;
-    margin: 24px auto;
-    padding: 24px 32px;
+    max-width: 1150px;
+    margin: 36px auto;
+    padding: 36px 44px;
     background: white;
-    border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    animation: fade-in 0.4s ease-out;
 }
 
-h1, h2, h3 {
-    color: var(--primary);
+/* Siden glider blødt ind, når den åbnes */
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 h1 {
     margin-top: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--primary-dark);
+}
+
+h2 {
+    margin-top: 36px;
+    font-size: 21px;
+    font-weight: 650;
+    color: var(--primary-dark);
+}
+
+h3 {
+    color: var(--primary-dark);
 }
 
 a {
     color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
 }
 
 small {
@@ -51,58 +80,103 @@ small {
 
 /* ---------- Menu øverst (fragments/header.html) ---------- */
 .header {
+    position: sticky;   /* menuen bliver stående, når man scroller */
+    top: 0;
+    z-index: 10;
     display: flex;
     align-items: center;
-    gap: 24px;
-    padding: 12px 32px;
-    background: var(--primary);
+    gap: 28px;
+    padding: 14px 44px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary) 60%, var(--accent));
     color: white;
+    box-shadow: 0 4px 20px rgba(30, 42, 120, 0.25);
 }
 
 .header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 18px;
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Det lille firkantede logo-mærke */
+.logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 15px;
 }
 
 .header a {
-    color: white;
-    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
 }
 
 .header a:hover {
-    text-decoration: underline;
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+    text-decoration: none;
 }
 
 /* Brugerens navn og "Log ud" skubbes ud til højre */
 .header .user {
     margin-left: auto;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
 }
 
 /* ---------- Tabeller ---------- */
 table {
     width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0 24px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 16px 0 28px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
 }
 
 th, td {
-    padding: 8px 10px;
+    padding: 12px 14px;
     border-bottom: 1px solid var(--border);
     text-align: left;
-    vertical-align: top;
+    vertical-align: middle;
 }
 
 th {
-    background: var(--primary-light);
+    background: #f8f9fd;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
 }
 
-tr:hover td {
-    background: #fafbfc;
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr {
+    transition: background 0.15s;
+}
+
+tbody tr:hover td {
+    background: #f7f8ff;
 }
 
 /* ---------- Formularer ---------- */
 label {
-    font-weight: bold;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
 }
 
 input[type="text"],
@@ -112,11 +186,24 @@ input[type="number"],
 input[type="date"],
 textarea,
 select {
-    padding: 6px 8px;
+    margin-top: 4px;
+    padding: 9px 12px;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
     font-family: inherit;
     font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Blå ring rundt om feltet, man skriver i */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(59, 79, 216, 0.15);
 }
 
 input[type="text"],
@@ -124,31 +211,42 @@ input[type="email"],
 input[type="password"],
 textarea {
     width: 100%;
-    max-width: 400px;
+    max-width: 440px;
     box-sizing: border-box;
 }
 
-button {
-    padding: 6px 14px;
+button,
+.button {
+    display: inline-block;
+    padding: 9px 18px;
     border: none;
-    border-radius: 4px;
-    background: var(--primary);
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
     color: white;
+    font-family: inherit;
     font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    box-shadow: 0 4px 14px rgba(59, 79, 216, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s;
 }
 
-button:hover {
-    opacity: 0.85;
+/* Knappen løfter sig lidt, når musen er over den */
+button:hover,
+.button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(59, 79, 216, 0.4);
+    text-decoration: none;
 }
 
 /* Slet-knapper er røde, så man ikke trykker på dem ved en fejl */
 .delete button,
 button.delete {
     background: var(--red);
+    box-shadow: 0 4px 14px rgba(229, 72, 77, 0.3);
 }
 
-/* Formularer der står på samme linje som tekst, fx Slet- og Gem-knapper i tabeller */
+/* Formularer der står på samme linje som tekst, fx Slet-knapper i tabeller */
 .inline {
     display: inline;
 }
@@ -156,16 +254,18 @@ button.delete {
 /* ---------- Beskeder og markeringer ---------- */
 /* Fejlbesked fra en Service, fx "Slutdatoen må ikke ligge før startdatoen" */
 .error {
-    padding: 8px 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
     border-left: 4px solid var(--red);
-    background: #fdecea;
-    color: var(--red);
+    background: #fff0f0;
+    color: #b4232a;
+    font-weight: 500;
 }
 
 /* "Forsinket" ved opgaver og tal over 0 forsinkede opgaver */
 .overdue {
     color: var(--red);
-    font-weight: bold;
+    font-weight: 700;
 }
 
 /* Gul note, fx at en opgaves timer kommer fra delopgaverne */
@@ -176,17 +276,47 @@ button.delete {
 /* Projektets status på dashboardet og i rapporten (ProjectHealth) */
 .badge {
     display: inline-block;
-    padding: 2px 10px;
-    border-radius: 12px;
+    padding: 3px 12px;
+    border-radius: 999px;
     color: white;
-    font-weight: bold;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
 }
 
 .health-green  { background: var(--green); }
 .health-yellow { background: var(--yellow); color: var(--text); }
 .health-red    { background: var(--red); }
 .health-grey   { background: var(--grey); }
+
+/* ---------- Fremdriftsbjælke (projektoversigten) ---------- */
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 140px;
+}
+
+.progress-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: #e8ebf5;
+    overflow: hidden;
+}
+
+/* Bredden sættes i HTML'en ud fra projektets procent */
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.progress span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
 
 /* ---------- Opgaver og delopgaver på projektsiden ---------- */
 /* Opgaven står med fed skrift og en tydelig streg over */
@@ -197,14 +327,14 @@ button.delete {
 
 /* Delopgaverne står lidt mindre og grå lige under deres opgave */
 .subtask-row td {
-    background: #fafbfc;
+    background: #fbfbfe;
     color: var(--muted);
     font-size: 14px;
     border-bottom: 1px dashed var(--border);
 }
 
 .subtask-row td:first-child {
-    padding-left: 28px;
+    padding-left: 32px;
 }
 
 /* Rediger, Slet osv. står som små links, så tabellen ikke bliver rodet */
@@ -218,15 +348,76 @@ button.delete {
 .actions button.delete {
     padding: 0;
     background: none;
+    box-shadow: none;
     color: var(--red);
     font-size: 13px;
+    font-weight: 500;
+}
+
+.actions button.delete:hover {
+    transform: none;
     text-decoration: underline;
 }
 
+/* ---------- Tilbage-link øverst på en side ---------- */
+.back {
+    margin-top: 0;
+    font-size: 14px;
+}
+
 /* ---------- Login-siden ---------- */
+/* Hele baggrunden er en farveovergang */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.55), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(59, 79, 216, 0.6), transparent 45%),
+        var(--primary-dark);
+}
+
+/* Login-boksen i midten */
 .login {
-    max-width: 380px;
-    margin-top: 80px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0;
+    padding: 44px 40px;
+    border-radius: 20px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.login .logo-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.login h1 {
+    margin-bottom: 4px;
+    font-size: 26px;
+}
+
+.login .tagline {
+    margin-top: 0;
+    margin-bottom: 28px;
+    color: var(--muted);
+}
+
+.login input {
+    max-width: none;
+}
+
+.login button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    font-size: 15px;
 }
 
 /* ---------- Print (projektrapporten, US 22) ---------- */
@@ -243,11 +434,6 @@ button.delete {
         margin: 0;
         padding: 0;
         box-shadow: none;
+        animation: none;
     }
-}
-
-/* ---------- Tilbage-link øverst på en side ---------- */
-.back {
-    margin-top: 0;
-    font-size: 14px;
 }
