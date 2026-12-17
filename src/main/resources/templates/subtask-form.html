@@ -2,25 +2,31 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Opret delopgave – Smart Project Planner</title>
+    <title>Delopgave – Smart Project Planner</title>
 </head>
 <body>
-<h1>Opret delopgave</h1>
+<!-- Samme formular bruges til at oprette (subTask er null) og redigere (subTask findes) -->
+<h1 th:text="${subTask == null} ? 'Opret delopgave' : 'Rediger delopgave'">Opret delopgave</h1>
 <p>Under opgaven: <strong th:text="${task.name}">Login System</strong></p>
 
 <!-- Fejlbesked fra TaskService, fx hvis timerne er 0 eller mindre -->
 <p th:if="${error}" th:text="${error}" style="color: red;">Fejlbesked</p>
 
-<form th:action="@{/tasks/{id}/subtasks/new(id=${task.taskId})}" method="post">
+<form th:action="${subTask == null}
+                 ? @{/tasks/{id}/subtasks/new(id=${task.taskId})}
+                 : @{/tasks/{taskId}/subtasks/{id}/edit(taskId=${task.taskId}, id=${subTask.subTaskId})}"
+      method="post">
     <p>
         <label for="name">Navn</label><br>
-        <input type="text" id="name" name="name" required maxlength="100">
+        <input type="text" id="name" name="name" required maxlength="100"
+               th:value="${subTask == null} ? '' : ${subTask.name}">
     </p>
     <p>
         <label for="estimatedHours">Estimerede timer</label><br>
-        <input type="number" id="estimatedHours" name="estimatedHours" min="0.5" step="0.5" required>
+        <input type="number" id="estimatedHours" name="estimatedHours" min="0.5" step="0.5" required
+               th:value="${subTask == null} ? '' : ${subTask.estimatedHours}">
     </p>
-    <button type="submit">Opret delopgave</button>
+    <button type="submit">Gem</button>
     <a th:href="@{/projects/{id}(id=${projectId})}">Annuller</a>
 </form>
 </body>

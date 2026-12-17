@@ -112,6 +112,34 @@ public class TaskController {
         return "redirect:/projects/" + projectId;
     }
 
+    /** US 6: Vis formularen udfyldt med en eksisterende delopgave. */
+    @GetMapping("/tasks/{taskId}/subtasks/{subTaskId}/edit")
+    public String showEditSubTaskForm(@PathVariable int taskId, @PathVariable int subTaskId, Model model) {
+        Task task = taskService.getTask(taskId);
+        model.addAttribute("task", task);
+        model.addAttribute("projectId", findProjectId(task.getSubProjectId()));
+        model.addAttribute("subTask", taskService.getSubTask(taskId, subTaskId));
+        return "subtask-form";
+    }
+
+    /** US 6: Gem de nye værdier for delopgaven. */
+    @PostMapping("/tasks/{taskId}/subtasks/{subTaskId}/edit")
+    public String editSubTask(@PathVariable int taskId, @PathVariable int subTaskId, @RequestParam String name,
+                              @RequestParam double estimatedHours, Model model) {
+        Task task = taskService.getTask(taskId);
+        int projectId = findProjectId(task.getSubProjectId());
+        try {
+            taskService.updateSubTask(subTaskId, name, estimatedHours);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("task", task);
+            model.addAttribute("projectId", projectId);
+            model.addAttribute("subTask", taskService.getSubTask(taskId, subTaskId));
+            model.addAttribute("error", e.getMessage());
+            return "subtask-form";
+        }
+        return "redirect:/projects/" + projectId;
+    }
+
     /** US 7: Slet en delopgave. */
     @PostMapping("/tasks/{taskId}/subtasks/{subTaskId}/delete")
     public String deleteSubTask(@PathVariable int taskId, @PathVariable int subTaskId) {
