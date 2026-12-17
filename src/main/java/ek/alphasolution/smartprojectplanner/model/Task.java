@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * En opgave under et delprojekt.
  * Har opgaven delopgaver, er dens timer summen af dem.
- * Har den ingen delopgaver, bruges dens egne estimerede timer.
+ * Har den ingen delopgaver,, bruges dens egne estimerede timer.
  */
 public class Task {
 

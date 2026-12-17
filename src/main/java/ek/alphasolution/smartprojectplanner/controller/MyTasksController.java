@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import java.time.LocalDate;
 
 /**
- * US 18: Den indloggede medarbejder ser sine egne opgaver.
+ * US 18:, Den indloggede medarbejder ser sine egne opgaver.
  */
 @Controller
 public class MyTasksController {

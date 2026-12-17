@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * US 22: Generer en projektrapport, der samler alt om ét projekt på én side.
+ * US 22:, Generer en projektrapport, der samler alt om ét projekt på én side.
  * Rapporten kan printes eller gemmes som PDF fra browseren.
  */
 @Controller

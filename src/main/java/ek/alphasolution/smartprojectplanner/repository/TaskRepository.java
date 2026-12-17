@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Henter og gemmer opgaver og delopgaver i databasen.
+ * Henter og gemmer opgaver og delopgaver i databasen-.
  */
 @Repository
 public class TaskRepository {

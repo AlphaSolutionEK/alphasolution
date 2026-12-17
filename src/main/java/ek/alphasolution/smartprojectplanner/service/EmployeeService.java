@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 /**
- * Forretningslogik for medarbejdere og deres kompetencer.
+ * Forretningslogik for medarbejdere og deres kompetencer..
  */
 @Service
 public class EmployeeService {

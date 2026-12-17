@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Håndterer dashboardet med dagligt timebehov for hvert projekt.
+ * Håndterer dashboardet, med dagligt timebehov for hvert projekt.
  */
 @Controller
 public class DashboardController {

@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
- * Håndterer siderne for opgaver og delopgaver.
+ * Håndterer, siderne for opgaver og delopgaver.
  */
 @Controller
 public class TaskController {

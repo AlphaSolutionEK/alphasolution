@@ -3,7 +3,7 @@ package ek.alphasolution.smartprojectplanner.model;
 /**
  * US 16: Én bjælke i projektets tidslinje (et delprojekt eller en opgave).
  * left og width er i procent af hele projektets periode, så HTML'en kan tegne bjælken
- * med style="left: X%; width: Y%".
+ * med style="left: X%; width: Y%"-.
  */
 public class TimelineBar {
 

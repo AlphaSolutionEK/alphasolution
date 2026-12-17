@@ -3,7 +3,7 @@ package ek.alphasolution.smartprojectplanner.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
+/**gg
  * En medarbejder, som også er bruger af systemet.
  */
 public class Employee {

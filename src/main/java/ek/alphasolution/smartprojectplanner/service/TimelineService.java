@@ -14,7 +14,7 @@ import java.util.List;
 
 /**
  * US 16: Beregner tidslinjen (et simpelt Gantt-diagram) for et projekt.
- * Hver bjælke placeres i procent af projektets periode fra startdato til slutdato.
+ * Hver bjælke placeres i procent af projektets periode fra startdato til slutdato..
  */
 @Service
 public class TimelineService {
