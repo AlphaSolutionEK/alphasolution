@@ -2,10 +2,12 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Medarbejdere – Smart Project Planner</title>
 </head>
 <body>
-<p><a th:href="@{/}">← Alle projekter</a></p>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 
 <h1>Medarbejdere</h1>
 
@@ -47,16 +49,17 @@
         <td th:text="${#numbers.formatDecimal(workload.dailyHoursNeeded, 1, 1)}">1,2</td>
         <!-- Rød og fed tekst, hvis medarbejderen er overbelastet -->
         <td th:text="${workload.loadPercent} + ' %'"
-            th:style="${workload.overloaded} ? 'color: red; font-weight: bold;' : ''">16 %</td>
+            th:classappend="${workload.overloaded} ? 'overdue'">16 %</td>
         <td>
             <a th:href="@{/employees/{id}/edit(id=${workload.employee.employeeId})}">Rediger</a>
-            <form th:action="@{/employees/{id}/delete(id=${workload.employee.employeeId})}" method="post" style="display: inline;"
+            <form th:action="@{/employees/{id}/delete(id=${workload.employee.employeeId})}" method="post" class="inline"
                   onsubmit="return confirm('Er du sikker? Medarbejderen fjernes også fra alle opgaver.');">
-                <button type="submit">Slet</button>
+                <button type="submit" class="delete">Slet</button>
             </form>
         </td>
     </tr>
     </tbody>
 </table>
+</main>
 </body>
 </html>
