@@ -12,10 +12,11 @@ import org.springframework.stereotype.Repository;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 //
 /**
- * Henter og gemmer medarbejdere og deres kompetencer i databasen-.
+ *gg Henter og gemmer medarbejdere og deres kompetencer i databasen-.
  */
 @Repository
 public class EmployeeRepository {
@@ -77,7 +78,7 @@ public class EmployeeRepository {
             ps.setDouble(6, employee.getHourlyRate());
             return ps;
         }, keyHolder);
-        return keyHolder.getKey().intValue();
+        return Objects.requireNonNull(keyHolder.getKey(), "Databasen returnerede intet id").intValue();
     }
 
     public void update(Employee employee) {

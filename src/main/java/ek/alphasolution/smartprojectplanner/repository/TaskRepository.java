@@ -13,6 +13,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -82,7 +83,7 @@ public class TaskRepository {
             ps.setString(7, task.getStatus().name());
             return ps;
         }, keyHolder);
-        return keyHolder.getKey().intValue();
+        return Objects.requireNonNull(keyHolder.getKey(), "Databasen returnerede intet id").intValue();
     }
 
     public void update(Task task) {
@@ -119,7 +120,7 @@ public class TaskRepository {
             ps.setString(4, subTask.getStatus().name());
             return ps;
         }, keyHolder);
-        return keyHolder.getKey().intValue();
+        return Objects.requireNonNull(keyHolder.getKey(), "Databasen returnerede intet id").intValue();
     }
 
     public void updateSubTaskStatus(int subTaskId, Status status) {

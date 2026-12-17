@@ -29,7 +29,7 @@ tildele medarbejdere og se, hvor mange timer der skal arbejdes pr. dag for at n�
 | Software | Version |
 |---|---|
 | Java (JDK) | 21 (projektet er også testet med JDK 25) |
-| Spring Boot | 4.2.0 (Spring Framework 7.1.0) |
+| Spring Boot | 4.2.1 (Spring Framework 7.1.1) |
 | Thymeleaf | 3.1.7 |
 | MySQL Server | 8.0 (udviklet på 8.0.46) |
 | MySQL Connector/J | 26.10.0 |
