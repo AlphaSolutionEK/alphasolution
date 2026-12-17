@@ -57,6 +57,19 @@ public class Project {
         return (int) Math.round((total - getRemainingHours()) / total * 100);
     }
 
+    /** US 17: Antal forsinkede opgaver i hele projektet. */
+    public int countOverdueTasks(LocalDate today) {
+        int count = 0;
+        for (SubProject subProject : subProjects) {
+            for (Task task : subProject.getTasks()) {
+                if (task.isOverdue(today)) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
     public int getProjectId() { return projectId; }
     public void setProjectId(int projectId) { this.projectId = projectId; }
 

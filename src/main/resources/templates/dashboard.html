@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Dashboard – Smart Project Planner</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
+
+<h1>Dashboard</h1>
+<p>Beregnet fra i dag: <strong th:text="${today}">2026-12-16</strong></p>
+<p>
+    <em>Dagligt timebehov = timer tilbage ÷ arbejdsdage (man–fre) til deadline.
+        Kapacitet = summen af den daglige kapacitet for de medarbejdere, der er tildelt projektets opgaver.</em>
+</p>
+
+<p th:if="${#lists.isEmpty(overviews)}">Der er ingen projekter endnu.</p>
+
+<table th:unless="${#lists.isEmpty(overviews)}">
+    <thead>
+    <tr>
+        <th>Projekt</th>
+        <th>Deadline</th>
+        <th>Timer tilbage</th>
+        <th>Arbejdsdage tilbage</th>
+        <th>Timer pr. dag</th>
+        <th>Kapacitet pr. dag</th>
+        <th>Forsinkede opgaver</th>
+        <th th:if="${session.employee.manager}">Omkostning</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="overview : ${overviews}">
+        <td><a th:href="@{/projects/{id}(id=${overview.project.projectId})}"
+               th:text="${overview.project.name}">Webshop</a></td>
+        <td th:text="${overview.project.endDate}">2026-12-16</td>
+        <td th:text="${overview.project.remainingHours}">30</td>
+        <td th:text="${overview.workdaysLeft}">1</td>
+        <!-- formatDecimal(tal, mindst 1 ciffer før komma, 1 decimal) -->
+        <td th:text="${#numbers.formatDecimal(overview.dailyHoursNeeded, 1, 1)}">30,0</td>
+        <td th:text="${#numbers.formatDecimal(overview.dailyCapacity, 1, 1)}">22,2</td>
+        <!-- US 17: Antal opgaver, hvis slutdato er passeret uden at de er færdige. Rød hvis over 0. -->
+        <td th:with="overdue=${overview.project.countOverdueTasks(today)}"
+            th:text="${overdue}"
+            th:classappend="${overdue > 0} ? 'overdue'">2</td>
+        <!-- US 21: Kun for projektledere og administratorer -->
+        <td th:if="${session.employee.manager}"
+            th:text="${#numbers.formatDecimal(projectCosts[overview.project.projectId], 1, 'POINT', 0, 'COMMA')} + ' kr.'">21.400 kr.</td>
+        <!-- Farven kommer fra ProjectHealth: green, yellow, red eller grey -->
+        <td><strong th:text="${overview.health.displayName}"
+                    th:class="'badge health-' + ${overview.health.cssClass}">Forsinket</strong></td>
+    </tr>
+    </tbody>
+</table>
+</main>
+</body>
+</html>

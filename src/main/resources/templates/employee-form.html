@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Medarbejder – Smart Project Planner</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
+<!-- Samme formular bruges til at oprette (id = 0) og redigere (id > 0) -->
+<h1 th:text="${employee.employeeId == 0} ? 'Opret medarbejder' : 'Rediger medarbejder'">Opret medarbejder</h1>
+
+<!-- Fejlbesked fra EmployeeService, fx ugyldig e-mail eller e-mail der allerede er i brug -->
+<p th:if="${error}" th:text="${error}" class="error">Fejlbesked</p>
+
+<form th:action="@{/employees/save}" th:object="${employee}" method="post">
+    <input type="hidden" th:field="*{employeeId}">
+    <p>
+        <label for="name">Navn</label><br>
+        <input type="text" id="name" th:field="*{name}" required maxlength="100">
+    </p>
+    <p>
+        <label for="email">E-mail</label><br>
+        <input type="email" id="email" th:field="*{email}" required maxlength="100">
+    </p>
+    <p>
+        <label for="dailyCapacity">Kapacitet pr. dag (timer)</label><br>
+        <input type="number" id="dailyCapacity" th:field="*{dailyCapacity}" min="0.5" max="24" step="0.1" required>
+    </p>
+    <p>
+        <!-- US 21: Bruges til at beregne hvad et projekt koster -->
+        <label for="hourlyRate">Timepris (kr.)</label><br>
+        <input type="number" id="hourlyRate" th:field="*{hourlyRate}" min="0" step="1" required>
+    </p>
+
+    <!-- US 19: Rollen bestemmer hvad medarbejderen må, når den er logget ind -->
+    <p>
+        <label for="role">Rolle</label><br>
+        <select id="role" th:field="*{role}">
+            <option th:each="role : ${roles}" th:value="${role}" th:text="${role.displayName}">Medarbejder</option>
+        </select>
+    </p>
+    <p>
+        <label for="password">Adgangskode</label><br>
+        <!-- Adgangskoden vises aldrig i formularen. Lades feltet tomt ved redigering, beholdes den gamle. -->
+        <input type="password" id="password" name="password" maxlength="100"
+               th:required="${employee.employeeId == 0}">
+        <br>
+        <small th:if="${employee.employeeId != 0}">Lad feltet være tomt for at beholde den nuværende adgangskode.</small>
+    </p>
+
+    <!-- US 13: Kompetencer. Afkrydsede felter sendes som en liste af skillIds. -->
+    <p>Kompetencer</p>
+    <p th:each="skill : ${skills}">
+        <label>
+            <input type="checkbox" name="skillIds"
+                   th:value="${skill.skillId}"
+                   th:checked="${#lists.contains(selectedSkillIds, skill.skillId)}">
+            <span th:text="${skill.name}">Java</span>
+        </label>
+    </p>
+
+    <button type="submit">Gem</button>
+    <a th:href="@{/employees}">Annuller</a>
+</form>
+</main>
+</body>
+</html>

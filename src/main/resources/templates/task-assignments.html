@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Medarbejdere på opgave – Smart Project Planner</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
+<p><a th:href="@{/projects/{id}(id=${projectId})}">← Tilbage til projektet</a></p>
+
+<h1 th:text="'Medarbejdere på: ' + ${task.name}">Medarbejdere på: Login System</h1>
+<p>
+    <strong th:text="${assignedHours} + ' af ' + ${task.totalHours} + ' timer er tildelt. ' + ${freeHours} + ' timer er ledige.'">
+        10.0 af 10.0 timer er tildelt. 0.0 timer er ledige.
+    </strong>
+</p>
+<!-- Er opgaven fuldt besat, forklares hvad man kan gøre -->
+<p th:if="${freeHours <= 0}">
+    Opgaven er fuldt besat. Du kan fjerne en medarbejder, give en medarbejder færre timer,
+    eller gøre opgaven større (rediger opgaven, eller tilføj en delopgave, hvis den har delopgaver).
+</p>
+
+<!-- Fejlbesked fra AssignmentService, fx hvis der tildeles flere timer end opgaven har -->
+<p th:if="${error}" th:text="${error}" class="error">Fejlbesked</p>
+
+<h2>Tildelt</h2>
+<p th:if="${#lists.isEmpty(assignments)}">Ingen medarbejdere er tildelt endnu.</p>
+<table th:unless="${#lists.isEmpty(assignments)}">
+    <thead>
+    <tr>
+        <th>Medarbejder</th>
+        <th>Timer</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="assignment : ${assignments}">
+        <!-- Navnet slås op i employeeNames ud fra medarbejderens id -->
+        <td th:text="${employeeNames[assignment.employeeId]}">Thomas Jensen</td>
+        <td th:text="${assignment.assignedHours}">6.0</td>
+        <td>
+            <form th:action="@{/tasks/{taskId}/assignments/{employeeId}/delete(taskId=${task.taskId}, employeeId=${assignment.employeeId})}"
+                  method="post" class="inline">
+                <button type="submit" class="delete">Fjern</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Tildel medarbejder</h2>
+<p><small>Vælger du en, der allerede er på opgaven, bliver timerne opdateret.</small></p>
+<form th:action="@{/tasks/{id}/assignments(id=${task.taskId})}" method="post">
+    <label for="employeeId">Medarbejder</label>
+    <select id="employeeId" name="employeeId" required>
+        <option th:each="employee : ${employees}"
+                th:value="${employee.employeeId}"
+                th:text="${employee.name}">Thomas Jensen</option>
+    </select>
+    <label for="hours">Timer</label>
+    <input type="number" id="hours" name="hours" min="0.5" step="0.5" required>
+    <button type="submit">Tildel</button>
+</form>
+</main>
+</body>
+</html>

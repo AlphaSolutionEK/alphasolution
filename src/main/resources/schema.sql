@@ -59,7 +59,7 @@ CREATE TABLE subtask (
                          task_id INT NOT NULL,
                          name VARCHAR(100) NOT NULL,
                          estimated_hours DECIMAL(8,2) NOT NULL,
-                         status VARCHAR(20) NOT NULL DEFAULT 'DONE',
+                         status VARCHAR(20) NOT NULL DEFAULT 'NOT_STARTED',
 
                          FOREIGN KEY (task_id) REFERENCES task(id)
                              ON DELETE CASCADE,
@@ -73,6 +73,13 @@ CREATE TABLE employee (
                           name VARCHAR(100) NOT NULL,
                           email VARCHAR(100) NOT NULL UNIQUE,
                           daily_capacity DECIMAL(4,2) NOT NULL DEFAULT 7.40,
+                          password VARCHAR(100) NOT NULL,
+                          role VARCHAR(20) NOT NULL DEFAULT 'EMPLOYEE',
+                          hourly_rate DECIMAL(8,2) NOT NULL DEFAULT 500.00,
+
+                          CHECK (hourly_rate >= 0),
+
+                          CHECK (role IN ('ADMIN', 'PROJECT_MANAGER', 'EMPLOYEE')),
 
                           CHECK (daily_capacity >= 0 AND daily_capacity <= 24)
 );

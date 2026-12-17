@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Log ind – Smart Project Planner</title>
+</head>
+<!-- login-page giver hele siden en farvet baggrund, og login-boksen står i midten -->
+<body class="login-page">
+<main class="login">
+<span class="logo-mark">◆</span>
+<h1>Smart Project Planner</h1>
+<p class="tagline">Log ind for at planlægge og følge jeres projekter.</p>
+
+<!-- Fejlbesked fra EmployeeService, hvis e-mail eller adgangskode er forkert -->
+<p th:if="${error}" th:text="${error}" class="error">Forkert e-mail eller adgangskode</p>
+
+<form th:action="@{/login}" method="post">
+    <p>
+        <label for="email">E-mail</label><br>
+        <input type="email" id="email" name="email" th:value="${email}" required autofocus>
+    </p>
+    <p>
+        <label for="password">Adgangskode</label><br>
+        <input type="password" id="password" name="password" required>
+    </p>
+    <button type="submit">Log ind</button>
+</form>
+</main>
+</body>
+</html>

@@ -1,12 +1,18 @@
 <!DOCTYPE html>
-//
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Projekter – Smart Project Planner</title>
 </head>
 <body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 <h1>Projekter</h1>
+
+<!-- Opret projekt vises kun for projektledere og administratorer (US 19).
+     Links til Mine opgaver, Dashboard og Medarbejdere ligger i menuen øverst. -->
+<p th:if="${session.employee.manager}"><a class="button" th:href="@{/projects/new}">+ Opret projekt</a></p>
 
 <p th:if="${#lists.isEmpty(projects)}">Der er ingen projekter endnu.</p>
 
@@ -24,15 +30,24 @@
     </thead>
     <tbody>
     <tr th:each="project : ${projects}">
-        <td th:text="${project.name}">Webshop</td>
+        <td><a th:href="@{/projects/{id}(id=${project.projectId})}" th:text="${project.name}">Webshop</a></td>
         <td th:text="${project.startDate}">2026-12-01</td>
         <td th:text="${project.endDate}">2026-12-16</td>
         <td th:text="${project.status.displayName}">I gang</td>
         <td th:text="${project.totalHours}">38</td>
         <td th:text="${project.remainingHours}">30</td>
-        <td th:text="${project.progressPercent} + ' %'">21 %</td>
+        <!-- Fremdriftsbjælke: bredden er projektets procent færdig -->
+        <td>
+            <div class="progress">
+                <div class="progress-track">
+                    <div class="progress-fill" th:style="'width: ' + ${project.progressPercent} + '%'"></div>
+                </div>
+                <span th:text="${project.progressPercent} + ' %'">21 %</span>
+            </div>
+        </td>
     </tr>
     </tbody>
 </table>
+</main>
 </body>
 </html>
