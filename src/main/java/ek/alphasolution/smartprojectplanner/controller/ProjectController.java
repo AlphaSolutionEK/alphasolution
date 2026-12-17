@@ -1,6 +1,7 @@
 package ek.alphasolution.smartprojectplanner.controller;
 
 import ek.alphasolution.smartprojectplanner.model.Project;
+import ek.alphasolution.smartprojectplanner.model.Status;
 import ek.alphasolution.smartprojectplanner.service.ProjectService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -33,6 +34,8 @@ public class ProjectController {
     public String showProject(@PathVariable int projectId, Model model) {
         Project project = projectService.getProject(projectId);
         model.addAttribute("project", project);
+        // Mulighederne i status-dropdownen: Ikke startet, I gang, Færdig (US 15)
+        model.addAttribute("statuses", Status.values());
         return "project-details";
     }
 
