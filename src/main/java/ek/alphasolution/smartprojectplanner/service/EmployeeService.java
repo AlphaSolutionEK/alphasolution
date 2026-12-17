@@ -49,6 +49,9 @@ public class EmployeeService {
             }
             employee.setPassword(getEmployee(employee.getEmployeeId()).getPassword());
         }
+        if (employee.getHourlyRate() < 0) {
+            throw new IllegalArgumentException("Timeprisen kan ikke være negativ");
+        }
         validate(employee);
         int id;
         try {

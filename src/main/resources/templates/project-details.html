@@ -8,11 +8,21 @@
 <p><a th:href="@{/}">← Alle projekter</a></p>
 
 <h1 th:text="${project.name}">Webshop</h1>
+<!-- US 22: Link til den samlede projektrapport -->
+<p><a th:href="@{/projects/{id}/report(id=${project.projectId})}">Se projektrapport</a></p>
 <p th:text="${project.description}">Beskrivelse</p>
 <p>
     <span th:text="${project.startDate} + ' til ' + ${project.endDate}">2026-12-01 til 2026-12-16</span> ·
     <span th:text="${project.status.displayName}">I gang</span> ·
     <span th:text="${project.totalHours} + ' timer i alt, ' + ${project.remainingHours} + ' tilbage'">38 timer i alt, 30 tilbage</span>
+</p>
+<!-- US 21: Omkostning = tildelte timer × timepris. Vises kun for projektledere og administratorer. -->
+<p th:if="${session.employee.manager}">
+    Omkostning: <strong th:text="${#numbers.formatDecimal(projectCost, 1, 'POINT', 0, 'COMMA')} + ' kr.'">21.400 kr.</strong>
+    <small th:if="${unassignedHours > 0}"
+           th:text="'(' + ${unassignedHours} + ' timer er ikke tildelt nogen endnu og er ikke regnet med)'">
+        (4 timer er ikke tildelt nogen endnu)
+    </small>
 </p>
 <!-- US 19: Knapper til at oprette, redigere og slette vises kun for projektledere og administratorer -->
 <div th:if="${session.employee.manager}">

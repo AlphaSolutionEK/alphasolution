@@ -14,6 +14,7 @@ public class Employee {
     private String password;
     private Role role;
     private double dailyCapacity = 7.4; // timer pr. arbejdsdag (37 timer / 5 dage).okg
+    private double hourlyRate = 500; // US 21: timepris i kr.
     private List<Skill> skills = new ArrayList<>();
 
     public Employee() {
@@ -58,6 +59,10 @@ public class Employee {
 
     public double getDailyCapacity() { return dailyCapacity; }
     public void setDailyCapacity(double dailyCapacity) { this.dailyCapacity = dailyCapacity; }
+
+    /** US 21: Hvad medarbejderen koster pr. time, i kr. */
+    public double getHourlyRate() { return hourlyRate; }
+    public void setHourlyRate(double hourlyRate) { this.hourlyRate = hourlyRate; }
 
     public List<Skill> getSkills() { return skills; }
     public void setSkills(List<Skill> skills) { this.skills = skills; }

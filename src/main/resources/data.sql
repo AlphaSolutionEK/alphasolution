@@ -34,12 +34,12 @@ VALUES
 
 
 -- Testbrugere. Alle har adgangskoden 1234 (kun testdata).
-INSERT INTO employee (id, name, email, daily_capacity, password, role)
+INSERT INTO employee (id, name, email, daily_capacity, password, role, hourly_rate)
 VALUES
-    (1, 'Thomas Jensen', 'thomas@example.com', 7.40, '1234', 'PROJECT_MANAGER'),
-    (2, 'Sara Hansen', 'sara@example.com', 7.40, '1234', 'EMPLOYEE'),
-    (3, 'Adam Nielsen', 'adam@example.com', 6.00, '1234', 'EMPLOYEE'),
-    (4, 'Maria Olsen', 'maria@example.com', 4.00, '1234', 'ADMIN');
+    (1, 'Thomas Jensen', 'thomas@example.com', 7.40, '1234', 'PROJECT_MANAGER', 750.00),
+    (2, 'Sara Hansen', 'sara@example.com', 7.40, '1234', 'EMPLOYEE', 550.00),
+    (3, 'Adam Nielsen', 'adam@example.com', 6.00, '1234', 'EMPLOYEE', 500.00),
+    (4, 'Maria Olsen', 'maria@example.com', 4.00, '1234', 'ADMIN', 800.00);
 
 
 INSERT INTO skill (id, name)

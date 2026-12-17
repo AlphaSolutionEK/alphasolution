@@ -26,6 +26,7 @@
         <th>Timer pr. dag</th>
         <th>Kapacitet pr. dag</th>
         <th>Forsinkede opgaver</th>
+        <th th:if="${session.employee.manager}">Omkostning</th>
         <th>Status</th>
     </tr>
     </thead>
@@ -43,6 +44,9 @@
         <td th:with="overdue=${overview.project.countOverdueTasks(today)}"
             th:text="${overdue}"
             th:style="${overdue > 0} ? 'color: red; font-weight: bold;' : ''">2</td>
+        <!-- US 21: Kun for projektledere og administratorer -->
+        <td th:if="${session.employee.manager}"
+            th:text="${#numbers.formatDecimal(projectCosts[overview.project.projectId], 1, 'POINT', 0, 'COMMA')} + ' kr.'">21.400 kr.</td>
         <!-- Farven kommer fra ProjectHealth: green, yellow, red eller grey -->
         <td><strong th:text="${overview.health.displayName}"
                     th:style="'color: ' + ${overview.health.cssClass}">Forsinket</strong></td>
