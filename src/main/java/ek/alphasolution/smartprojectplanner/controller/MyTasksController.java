@@ -8,6 +8,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import java.time.LocalDate;
+
 /**
  * US 18: Den indloggede medarbejder ser sine egne opgaver.
  */
@@ -26,6 +28,7 @@ public class MyTasksController {
         Employee employee = (Employee) session.getAttribute("employee");
         model.addAttribute("employeeTasks", assignmentService.getTasksForEmployee(employee.getEmployeeId()));
         model.addAttribute("statuses", Status.values());
+        model.addAttribute("today", LocalDate.now()); // til at vise forsinkede opgaver (US 17)
         return "my-tasks";
     }
 }

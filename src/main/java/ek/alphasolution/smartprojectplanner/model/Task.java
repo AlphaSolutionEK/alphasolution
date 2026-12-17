@@ -52,6 +52,14 @@ public class Task {
         return estimatedHours == null ? 0 : estimatedHours;
     }
 
+    /**
+     * US 17: Opgaven er forsinket, hvis slutdatoen er passeret, og der stadig er timer tilbage.
+     * today sendes med som parameter, så metoden kan testes med en fast dato.
+     */
+    public boolean isOverdue(LocalDate today) {
+        return endDate != null && endDate.isBefore(today) && getRemainingHours() > 0;
+    }
+
     /** Timer der mangler (færdige delopgaver/opgaver tæller ikke med). */
     public double getRemainingHours() {
         if (hasSubTasks()) {

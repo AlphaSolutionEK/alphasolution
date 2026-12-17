@@ -3,12 +3,15 @@ package ek.alphasolution.smartprojectplanner.controller;
 import ek.alphasolution.smartprojectplanner.model.Project;
 import ek.alphasolution.smartprojectplanner.model.Status;
 import ek.alphasolution.smartprojectplanner.service.ProjectService;
+import ek.alphasolution.smartprojectplanner.service.TimelineService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import java.time.LocalDate;
 //
 /**
  * Håndterer siderne for projekter.
@@ -17,9 +20,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class ProjectController {
 
     private final ProjectService projectService;
+    private final TimelineService timelineService;
 
-    public ProjectController(ProjectService projectService) {
+    public ProjectController(ProjectService projectService, TimelineService timelineService) {
         this.projectService = projectService;
+        this.timelineService = timelineService;
     }
 
     /** US 2: Se projektoversigt. */
@@ -36,6 +41,12 @@ public class ProjectController {
         model.addAttribute("project", project);
         // Mulighederne i status-dropdownen: Ikke startet, I gang, Færdig (US 15)
         model.addAttribute("statuses", Status.values());
+        // Dagens dato bruges til at finde forsinkede opgaver (US 17) og til tidslinjen (US 16)
+        LocalDate today = LocalDate.now();
+        model.addAttribute("today", today);
+        // US 16: Bjælkerne i tidslinjen og hvor "i dag" ligger
+        model.addAttribute("timeline", timelineService.buildTimeline(project, today));
+        model.addAttribute("todayPercent", timelineService.todayPercent(project, today));
         return "project-details";
     }
 
