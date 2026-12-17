@@ -13,6 +13,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -67,7 +68,7 @@ public class ProjectRepository {
             ps.setString(5, project.getStatus().name());
             return ps;
         }, keyHolder);
-        return keyHolder.getKey().intValue();
+        return Objects.requireNonNull(keyHolder.getKey(), "Databasen returnerede intet id").intValue();
     }
 
     public void update(Project project) {
@@ -106,7 +107,7 @@ public class ProjectRepository {
             ps.setDate(5, Date.valueOf(subProject.getEndDate()));
             return ps;
         }, keyHolder);
-        return keyHolder.getKey().intValue();
+        return Objects.requireNonNull(keyHolder.getKey(), "Databasen returnerede intet id").intValue();
     }
 
     public void updateSubProject(SubProject subProject) {
