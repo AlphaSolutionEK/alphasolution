@@ -1,5 +1,6 @@
 package ek.alphasolution.smartprojectplanner.controller;
 
+import ek.alphasolution.smartprojectplanner.model.Status;
 import ek.alphasolution.smartprojectplanner.model.Task;
 import ek.alphasolution.smartprojectplanner.service.ProjectService;
 import ek.alphasolution.smartprojectplanner.service.TaskService;
@@ -65,6 +66,23 @@ public class TaskController {
         // Vi skal kende projektet, før opgaven slettes, så vi kan gå tilbage til det
         int projectId = findProjectId(taskService.getTask(taskId).getSubProjectId());
         taskService.deleteTask(taskId);
+        return "redirect:/projects/" + projectId;
+    }
+
+    /** US 15: Skift status på en opgave, fx fra "I gang" til "Færdig". */
+    @PostMapping("/tasks/{taskId}/status")
+    public String updateTaskStatus(@PathVariable int taskId, @RequestParam Status status) {
+        int projectId = findProjectId(taskService.getTask(taskId).getSubProjectId());
+        taskService.updateTaskStatus(taskId, status);
+        return "redirect:/projects/" + projectId;
+    }
+
+    /** US 15: Skift status på en delopgave. */
+    @PostMapping("/tasks/{taskId}/subtasks/{subTaskId}/status")
+    public String updateSubTaskStatus(@PathVariable int taskId, @PathVariable int subTaskId,
+                                      @RequestParam Status status) {
+        int projectId = findProjectId(taskService.getTask(taskId).getSubProjectId());
+        taskService.updateSubTaskStatus(subTaskId, status);
         return "redirect:/projects/" + projectId;
     }
 
