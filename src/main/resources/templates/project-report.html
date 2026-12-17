@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Projektrapport – ' + ${project.name}">Projektrapport – Webshop</title>
+    <!-- Når man printer, skjules knapperne, så kun selve rapporten kommer med -->
+    <style>
+        @media print {
+            .no-print { display: none; }
+        }
+        table { border-collapse: collapse; margin-bottom: 16px; }
+        th, td { border: 1px solid #999999; padding: 4px 8px; text-align: left; vertical-align: top; }
+    </style>
+</head>
+<body>
+<p class="no-print">
+    <a th:href="@{/projects/{id}(id=${project.projectId})}">← Tilbage til projektet</a> ·
+    <!-- window.print() åbner browserens print-vindue. Vælg "Gem som PDF" for at få en PDF-fil. -->
+    <button type="button" onclick="window.print()">Print / gem som PDF</button>
+</p>
+
+<h1 th:text="'Projektrapport: ' + ${project.name}">Projektrapport: Webshop</h1>
+<p>
+    <span th:text="${project.description}">Udvikling af en ny webshop</span><br>
+    <small th:text="'Rapporten er lavet ' + ${today} + ' af ' + ${session.employee.name}">Rapporten er lavet 2026-12-16</small>
+</p>
+
+<h2>Overblik</h2>
+<table>
+    <tr><th>Periode</th><td th:text="${project.startDate} + ' til ' + ${project.endDate}">2026-12-01 til 2026-12-16</td></tr>
+    <tr><th>Status</th>
+        <td><strong th:text="${overview.health.displayName}"
+                    th:style="'color: ' + ${overview.health.cssClass}">Forsinket</strong></td></tr>
+    <tr><th>Timer i alt</th><td th:text="${project.totalHours}">38.0</td></tr>
+    <tr><th>Timer tilbage</th><td th:text="${project.remainingHours}">27.0</td></tr>
+    <tr><th>Færdig</th><td th:text="${project.progressPercent} + ' %'">29 %</td></tr>
+    <tr><th>Arbejdsdage tilbage</th><td th:text="${overview.workdaysLeft}">1</td></tr>
+    <tr><th>Timer pr. dag (behov)</th><td th:text="${#numbers.formatDecimal(overview.dailyHoursNeeded, 1, 1)}">27,0</td></tr>
+    <tr><th>Kapacitet pr. dag</th><td th:text="${#numbers.formatDecimal(overview.dailyCapacity, 1, 1)}">22,2</td></tr>
+    <tr><th>Forsinkede opgaver</th><td th:text="${project.countOverdueTasks(today)}">2</td></tr>
+    <!-- US 21: Omkostningen vises kun for projektledere og administratorer -->
+    <tr th:if="${session.employee.manager}">
+        <th>Omkostning</th>
+        <td>
+            <span th:text="${#numbers.formatDecimal(projectCost, 1, 'POINT', 0, 'COMMA')} + ' kr.'">21.400 kr.</span>
+            <small th:if="${unassignedHours > 0}"
+                   th:text="'(' + ${unassignedHours} + ' timer er ikke tildelt og ikke regnet med)'"></small>
+        </td>
+    </tr>
+</table>
+
+<!-- Ét afsnit pr. delprojekt med dets opgaver -->
+<div th:each="subProject : ${project.subProjects}">
+    <h2 th:text="${subProject.name}">Backend</h2>
+    <p th:text="${subProject.startDate} + ' til ' + ${subProject.endDate} + ' · ' + ${subProject.totalHours} + ' timer i alt, '
+                + ${subProject.remainingHours} + ' tilbage'">2026-12-01 til 2026-12-10 · 26 timer</p>
+
+    <p th:if="${#lists.isEmpty(subProject.tasks)}">Ingen opgaver.</p>
+    <table th:unless="${#lists.isEmpty(subProject.tasks)}">
+        <thead>
+        <tr>
+            <th>Opgave</th>
+            <th>Periode</th>
+            <th>Timer</th>
+            <th>Status</th>
+            <th>Medarbejdere</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${subProject.tasks}">
+            <td>
+                <span th:text="${task.name}">Login System</span>
+                <!-- Delopgaverne vises som en liste under opgaven -->
+                <ul th:unless="${#lists.isEmpty(task.subTasks)}">
+                    <li th:each="subTask : ${task.subTasks}"
+                        th:text="${subTask.name} + ' (' + ${subTask.estimatedHours} + ' t, ' + ${subTask.status.displayName} + ')'">
+                        Create Controller (3 t, Færdig)
+                    </li>
+                </ul>
+            </td>
+            <td th:text="${task.startDate} + ' til ' + ${task.endDate}">2026-12-01 til 2026-12-05</td>
+            <td th:text="${task.totalHours}">10.0</td>
+            <td>
+                <span th:text="${task.status.displayName}">I gang</span>
+                <strong th:if="${task.isOverdue(today)}" style="color: red;"><br>Forsinket</strong>
+            </td>
+            <td>
+                <span th:if="${#lists.isEmpty(taskEmployees[task.taskId])}">Ingen</span>
+                <div th:each="employeeText : ${taskEmployees[task.taskId]}" th:text="${employeeText}">Thomas Jensen (6.0 timer)</div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
