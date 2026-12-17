@@ -18,6 +18,7 @@
 <p>
     <!-- Opret projekt og Medarbejdere vises kun for projektledere og administratorer -->
     <a th:if="${session.employee.manager}" th:href="@{/projects/new}">+ Opret projekt ·</a>
+    <a th:href="@{/my-tasks}">Mine opgaver</a> ·
     <a th:href="@{/dashboard}">Dashboard (dagligt timebehov)</a>
     <a th:if="${session.employee.manager}" th:href="@{/employees}">· Medarbejdere</a>
 </p>
