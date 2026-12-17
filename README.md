@@ -6,7 +6,7 @@ som eksamensprojekt på 1. år af datamatikeruddannelsen på EK.
 Med systemet kan en projektleder opdele et projekt i **delprojekter, opgaver og delopgaver**, estimere timer,
 tildele medarbejdere og se, hvor mange timer der skal arbejdes pr. dag for at nå deadline.
 
-**Kørende applikation:** _(indsættes, når applikationen er deployet på Azure)_
+**Kørende applikation:** _(alphasolutionplanner-577458c0-gee5cebmb6fugmcc.denmarkeast-01.azurewebsites.net)_
 
 ---
 
