@@ -22,7 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * Tester login-tjekket (US 19) med MockMvc.
  * MockMvc sender en "falsk" request ind i programmet uden at starte en rigtig server.
  * @WebMvcTest starter kun web-laget (ProjectController + WebConfig/LoginInterceptor),
- * så der bruges ingen database.
+ * så der bruges ingen database. alright
  */
 @WebMvcTest(ProjectController.class)
 class LoginInterceptorTest {

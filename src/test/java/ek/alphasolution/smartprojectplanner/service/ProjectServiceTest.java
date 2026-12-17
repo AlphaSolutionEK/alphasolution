@@ -23,7 +23,7 @@ import static org.mockito.Mockito.when;
 /**
  * Tester valideringen i ProjectService med Mockito.
  * ProjectRepository er "mocket": det er en falsk udgave, der ikke snakker med databasen.
- * Så kan vi teste ProjectService alene og tjekke, om den kalder repository'et eller ej.
+ * Så kan vi teste ProjectService alene og tjekke, om den kalder repository'et eller ej. gg
  */
 @ExtendWith(MockitoExtension.class)
 class ProjectServiceTest {

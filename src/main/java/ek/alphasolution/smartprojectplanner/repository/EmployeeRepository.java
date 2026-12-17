@@ -16,7 +16,7 @@ import java.util.Objects;
 import java.util.Optional;
 //
 /**
- * Henter og gemmer medarbejdere og deres kompetencer i databasen-.
+ *gg Henter og gemmer medarbejdere og deres kompetencer i databasen-.
  */
 @Repository
 public class EmployeeRepository {
