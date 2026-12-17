@@ -59,7 +59,7 @@ CREATE TABLE subtask (
                          task_id INT NOT NULL,
                          name VARCHAR(100) NOT NULL,
                          estimated_hours DECIMAL(8,2) NOT NULL,
-                         status VARCHAR(20) NOT NULL DEFAULT 'DONE',
+                         status VARCHAR(20) NOT NULL DEFAULT 'NOT_STARTED',
 
                          FOREIGN KEY (task_id) REFERENCES task(id)
                              ON DELETE CASCADE,
