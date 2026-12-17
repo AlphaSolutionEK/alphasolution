@@ -203,7 +203,7 @@ public class ProjectService {
     }
 
     // ------------------------------------------------------------------
-    // Validering
+    // Validering g
     // ------------------------------------------------------------------
 
     private void validateName(String name) {

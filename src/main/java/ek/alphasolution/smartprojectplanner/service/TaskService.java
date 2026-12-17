@@ -121,7 +121,7 @@ public class TaskService {
     }
 
     // ------------------------------------------------------------------
-    // Validering
+    // Validering f
     // ------------------------------------------------------------------
 
     private void validateName(String name) {

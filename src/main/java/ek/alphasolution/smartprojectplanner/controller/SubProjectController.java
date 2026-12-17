@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 /**
- * Håndterer siderne for delprojekter.
+ * Håndterer ,siderne for delprojekter.
  */
 @Controller
 public class SubProjectController {

@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Håndterer siderne for medarbejdere.
+ * Håndterer, siderne for medarbejdere.
  */
 @Controller
 public class EmployeeController {

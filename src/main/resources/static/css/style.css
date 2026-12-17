@@ -1,4 +1,4 @@
-/* Fælles stylesheet for Smart Project Planner.
+/* gFælles stylesheet for Smart Project Planner.
    Alle sider henter den med <link rel="stylesheet" th:href="@{/css/style.css}">. */
 
 /* ---------- Farver, så de kun skal ændres ét sted ---------- */

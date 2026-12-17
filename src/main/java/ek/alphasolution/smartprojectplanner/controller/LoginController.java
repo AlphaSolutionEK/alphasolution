@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
- * US 19: Log ind og log ud.
+ * US 19:, Log ind og log ud.
  * Den indloggede medarbejder gemmes i sessionen under navnet "employee".
  */
 @Controller

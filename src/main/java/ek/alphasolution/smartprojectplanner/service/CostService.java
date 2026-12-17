@@ -14,7 +14,7 @@ import java.util.List;
 
 /**
  * US 21: Beregner hvad et projekt koster.
- * Omkostning = tildelte timer × medarbejderens timepris, lagt sammen for alle opgaver i projektet.
+ * Omkostfning = tildelte timer × medarbejderens timepris, lagt sammen for alle opgaver i projektet.
  */
 @Service
 public class CostService {

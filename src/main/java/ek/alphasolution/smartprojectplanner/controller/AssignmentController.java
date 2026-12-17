@@ -37,7 +37,7 @@ public class AssignmentController {
         this.projectService = projectService;
     }
 
-    /** US 11: Vis hvem der er tildelt opgaven, og en formular til at tildele flere. */
+    /** US 11: Vis hvem der er tildelt opgaven-, og en formular til at tildele flere. */
     @GetMapping("/tasks/{taskId}/assignments")
     public String showAssignments(@PathVariable int taskId, Model model) {
         return showPage(taskId, null, model);

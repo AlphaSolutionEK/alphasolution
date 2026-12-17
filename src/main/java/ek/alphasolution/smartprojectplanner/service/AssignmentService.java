@@ -101,7 +101,7 @@ public class AssignmentService {
 
     /**
      * For hver tildeling på en ufærdig opgave fordeles medarbejderens andel af opgavens
-     * resterende timer på arbejdsdagene frem til opgavens slutdato.
+     * resterende ftimer på arbejdsdagene frem til opgavens slutdato.
      */
     public EmployeeWorkload getWorkload(Employee employee, LocalDate today) {
         double remainingTotal = 0;

@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import java.time.LocalDate;
 //
 /**
- * Håndterer siderne for projekter.
+ * Håndterer siderne, for projekter.
  */
 @Controller
 public class ProjectController {
