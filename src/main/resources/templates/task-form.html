@@ -27,6 +27,13 @@
     <p>
         <label for="estimatedHours">Estimerede timer</label><br>
         <input type="number" id="estimatedHours" th:field="*{estimatedHours}" min="0" step="0.5" required>
+        <!-- Har opgaven delopgaver, bruges deres timer, og feltet ovenfor har ingen effekt (TC-04) -->
+        <br th:if="${task.hasSubTasks()}">
+        <small th:if="${task.hasSubTasks()}" style="color: #b35c00;"
+               th:text="'Bemærk: Opgaven har delopgaver, så dens timer er summen af dem (' + ${task.totalHours}
+                        + ' timer). Tilføj eller slet delopgaver for at ændre timerne.'">
+            Bemærk: Opgaven har delopgaver ...
+        </small>
     </p>
     <p>
         <label for="startDate">Startdato</label><br>

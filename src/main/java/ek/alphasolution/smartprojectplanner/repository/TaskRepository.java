@@ -126,6 +126,11 @@ public class TaskRepository {
         jdbc.update("UPDATE subtask SET status = ? WHERE id = ?", status.name(), subTaskId);
     }
 
+    /** Ændrer navn og estimerede timer på en delopgave (US 6). */
+    public void updateSubTask(int subTaskId, String name, double estimatedHours) {
+        jdbc.update("UPDATE subtask SET name = ?, estimated_hours = ? WHERE id = ?", name, estimatedHours, subTaskId);
+    }
+
     public void deleteSubTaskById(int id) {
         jdbc.update("DELETE FROM subtask WHERE id = ?", id);
     }//
