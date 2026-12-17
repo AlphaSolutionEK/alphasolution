@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * En opgave under et delprojekt.
  * Har opgaven delopgaver, er dens timer summen af dem.
- * Har den ingen delopgaver, bruges dens egne estimerede timer.
+ * Har den ingen delopgaver,, bruges dens egne estimerede timer.
  */
 public class Task {
 
@@ -50,6 +50,14 @@ public class Task {
             return subTasks.stream().mapToDouble(SubTask::getEstimatedHours).sum();
         }
         return estimatedHours == null ? 0 : estimatedHours;
+    }
+
+    /**
+     * US 17: Opgaven er forsinket, hvis slutdatoen er passeret, og der stadig er timer tilbage.
+     * today sendes med som parameter, så metoden kan testes med en fast dato.
+     */
+    public boolean isOverdue(LocalDate today) {
+        return endDate != null && endDate.isBefore(today) && getRemainingHours() > 0;
     }
 
     /** Timer der mangler (færdige delopgaver/opgaver tæller ikke med). */

@@ -1,6 +1,7 @@
 package ek.alphasolution.smartprojectplanner.service;
 
 import ek.alphasolution.smartprojectplanner.model.Employee;
+import ek.alphasolution.smartprojectplanner.model.Role;
 import ek.alphasolution.smartprojectplanner.model.Skill;
 import ek.alphasolution.smartprojectplanner.repository.EmployeeRepository;
 import org.springframework.dao.DuplicateKeyException;
@@ -9,7 +10,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 /**
- * Forretningslogik for medarbejdere og deres kompetencer.
+ * Forretningslogik for medarbejdere og deres kompetencer..
  */
 @Service
 public class EmployeeService {
@@ -38,6 +39,19 @@ public class EmployeeService {
      * til præcis dem, der er valgt i formularen.
      */
     public int saveEmployee(Employee employee, List<Integer> skillIds) {
+        if (employee.getRole() == null) {
+            employee.setRole(Role.EMPLOYEE);
+        }
+        // US 19: Er adgangskoden tom, beholdes den gamle ved redigering. En ny medarbejder skal have en.
+        if (employee.getPassword() == null || employee.getPassword().isBlank()) {
+            if (employee.getEmployeeId() == 0) {
+                throw new IllegalArgumentException("Adgangskode skal udfyldes");
+            }
+            employee.setPassword(getEmployee(employee.getEmployeeId()).getPassword());
+        }
+        if (employee.getHourlyRate() < 0) {
+            throw new IllegalArgumentException("Timeprisen kan ikke være negativ");
+        }
         validate(employee);
         int id;
         try {
@@ -53,6 +67,18 @@ public class EmployeeService {
         }
         updateSkills(id, skillIds == null ? List.of() : skillIds);
         return id;
+    }
+
+    /**
+     * US 19: Log ind. Returnerer medarbejderen, hvis e-mail og adgangskode passer.
+     * Samme fejlbesked i begge tilfælde, så man ikke kan gætte hvilke e-mails der findes.
+     */
+    public Employee login(String email, String password) {
+        Employee employee = employeeRepository.findByEmail(email);
+        if (employee == null || !employee.getPassword().equals(password)) {
+            throw new IllegalArgumentException("Forkert e-mail eller adgangskode");
+        }
+        return employee;
     }
 
     public void deleteEmployee(int employeeId) {

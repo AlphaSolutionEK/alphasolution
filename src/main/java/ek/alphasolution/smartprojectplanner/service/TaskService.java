@@ -93,6 +93,25 @@ public class TaskService {
                 null, null, Status.NOT_STARTED, null));
     }
 
+    /** Finder en delopgave under opgaven. Kaster IllegalArgumentException, hvis den ikke findes. */
+    public SubTask getSubTask(int taskId, int subTaskId) {
+        for (SubTask subTask : taskRepository.findSubTasksByTaskId(taskId)) {
+            if (subTask.getSubTaskId() == subTaskId) {
+                return subTask;
+            }
+        }
+        throw new IllegalArgumentException("Delopgaven findes ikke (id " + subTaskId + ")");
+    }
+
+    /** US 6: Rediger navn og timer på en delopgave. Samme regler som når den oprettes. */
+    public void updateSubTask(int subTaskId, String name, double estimatedHours) {
+        validateName(name);
+        if (estimatedHours <= 0) {
+            throw new IllegalArgumentException("Delopgavens timer skal være større end 0");
+        }
+        taskRepository.updateSubTask(subTaskId, name.trim(), estimatedHours);
+    }
+
     public void updateSubTaskStatus(int subTaskId, Status status) {
         taskRepository.updateSubTaskStatus(subTaskId, status);
     }
@@ -102,7 +121,7 @@ public class TaskService {
     }
 
     // ------------------------------------------------------------------
-    // Validering
+    // Validering f
     // ------------------------------------------------------------------
 
     private void validateName(String name) {

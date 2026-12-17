@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Henter og gemmer projekter og delprojekter i databasen.
+ * Henter og gemmer projekter og delprojekter i databasen-.
  */
 @Repository
 public class ProjectRepository {

@@ -24,7 +24,7 @@ public class AssignmentRepository {
             rs.getInt("employee_id"),
             rs.getDouble("assigned_hours"));
 
-    /** Tildeler en medarbejder til en opgave. Findes tildelingen allerede, opdateres timerne. */
+    /** Tildeler en medarbejder til en opgave. Findes tildelingen allerede, opdateres timerne-. */
     public void save(Assignment assignment) {
         jdbc.update("INSERT INTO assignment (task_id, employee_id, assigned_hours) VALUES (?, ?, ?) " +
                         "ON DUPLICATE KEY UPDATE assigned_hours = VALUES(assigned_hours)",

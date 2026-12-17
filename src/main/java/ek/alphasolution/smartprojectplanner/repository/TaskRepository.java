@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Henter og gemmer opgaver og delopgaver i databasen.
+ * Henter og gemmer opgaver og delopgaver i databasen-.
  */
 @Repository
 public class TaskRepository {
@@ -124,6 +124,11 @@ public class TaskRepository {
 
     public void updateSubTaskStatus(int subTaskId, Status status) {
         jdbc.update("UPDATE subtask SET status = ? WHERE id = ?", status.name(), subTaskId);
+    }
+
+    /** Ændrer navn og estimerede timer på en delopgave (US 6). */
+    public void updateSubTask(int subTaskId, String name, double estimatedHours) {
+        jdbc.update("UPDATE subtask SET name = ?, estimated_hours = ? WHERE id = ?", name, estimatedHours, subTaskId);
     }
 
     public void deleteSubTaskById(int id) {

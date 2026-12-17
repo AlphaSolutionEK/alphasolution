@@ -21,7 +21,6 @@ public class AssignmentService {
     private final EmployeeRepository employeeRepository;
 
     public AssignmentService(AssignmentRepository assignmentRepository, TaskRepository taskRepository,
-                             EmployeeRepository employeeRepository) {
         this.assignmentRepository = assignmentRepository;
         this.taskRepository = taskRepository;
         this.employeeRepository = employeeRepository;
@@ -72,7 +71,6 @@ public class AssignmentService {
 
     /**
      * For hver tildeling på en ufærdig opgave fordeles medarbejderens andel af opgavens
-     * resterende timer på arbejdsdagene frem til opgavens slutdato.
      */
     public EmployeeWorkload getWorkload(Employee employee, LocalDate today) {
         double remainingTotal = 0;
