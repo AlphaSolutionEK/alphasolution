@@ -1,9 +1,13 @@
 package ek.alphasolution.smartprojectplanner.controller;
 
+import ek.alphasolution.smartprojectplanner.model.Project;
 import ek.alphasolution.smartprojectplanner.service.ProjectService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 //
 /**
  * Håndterer siderne for projekter.
@@ -22,5 +26,48 @@ public class ProjectController {
     public String showProjects(Model model) {
         model.addAttribute("projects", projectService.getAllProjects());
         return "projects";
+    }
+
+    /** Projektsiden: ét projekt med delprojekter, opgaver og delopgaver. */
+    @GetMapping("/projects/{projectId}")
+    public String showProject(@PathVariable int projectId, Model model) {
+        Project project = projectService.getProject(projectId);
+        model.addAttribute("project", project);
+        return "project-details";
+    }
+
+    /** US 1: Vis en tom formular til et nyt projekt. */
+    @GetMapping("/projects/new")
+    public String showCreateProjectForm(Model model) {
+        model.addAttribute("project", new Project());
+        return "project-form";
+    }
+
+    /** US 6: Vis formularen udfyldt med et eksisterende projekt. */
+    @GetMapping("/projects/{projectId}/edit")
+    public String showEditProjectForm(@PathVariable int projectId, Model model) {
+        model.addAttribute("project", projectService.getProject(projectId));
+        return "project-form";
+    }
+
+    /** US 1 + US 6: Gem projektet. Id 0 = nyt projekt, ellers opdateres det eksisterende. */
+    @PostMapping("/projects/save")
+    public String saveProject(@ModelAttribute Project project, Model model) {
+        int projectId;
+        try {
+            projectId = projectService.saveProject(project);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("project", project);
+            model.addAttribute("error", e.getMessage());
+            return "project-form";
+        }
+        return "redirect:/projects/" + projectId;
+    }
+
+    /** US 7: Slet projektet. Delprojekter, opgaver og delopgaver slettes med (ON DELETE CASCADE). */
+    @PostMapping("/projects/{projectId}/delete")
+    public String deleteProject(@PathVariable int projectId) {
+        projectService.deleteProject(projectId);
+        return "redirect:/";
     }
 }
