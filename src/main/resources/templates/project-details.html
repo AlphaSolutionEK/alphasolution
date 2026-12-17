@@ -14,7 +14,8 @@
     <span th:text="${project.status.displayName}">I gang</span> ·
     <span th:text="${project.totalHours} + ' timer i alt, ' + ${project.remainingHours} + ' tilbage'">38 timer i alt, 30 tilbage</span>
 </p>
-<div>
+<!-- US 19: Knapper til at oprette, redigere og slette vises kun for projektledere og administratorer -->
+<div th:if="${session.employee.manager}">
     <a th:href="@{/projects/{id}/edit(id=${project.projectId})}">Rediger projekt</a>
     <!-- Sletning sker med POST, og browseren spørger først om man er sikker -->
     <form th:action="@{/projects/{id}/delete(id=${project.projectId})}" method="post" style="display: inline;"
@@ -23,7 +24,7 @@
     </form>
 </div>
 
-<p><a th:href="@{/projects/{id}/subprojects/new(id=${project.projectId})}">+ Tilføj delprojekt</a></p>
+<p th:if="${session.employee.manager}"><a th:href="@{/projects/{id}/subprojects/new(id=${project.projectId})}">+ Tilføj delprojekt</a></p>
 
 <p th:if="${#lists.isEmpty(project.subProjects)}">Projektet har ingen delprojekter endnu.</p>
 
@@ -31,7 +32,7 @@
 <div th:each="subProject : ${project.subProjects}">
     <h2 th:text="${subProject.name} + ' (' + ${subProject.totalHours} + ' timer)'">Backend (26 timer)</h2>
     <p th:text="${subProject.startDate} + ' til ' + ${subProject.endDate}">2026-12-01 til 2026-12-10</p>
-    <div>
+    <div th:if="${session.employee.manager}">
         <a th:href="@{/subprojects/{id}/edit(id=${subProject.subProjectId})}">Rediger delprojekt</a>
         <form th:action="@{/subprojects/{id}/delete(id=${subProject.subProjectId})}" method="post" style="display: inline;"
               onsubmit="return confirm('Er du sikker? Delprojektet og alle dets opgaver bliver slettet.');">
@@ -39,7 +40,7 @@
         </form>
     </div>
 
-    <p><a th:href="@{/subprojects/{id}/tasks/new(id=${subProject.subProjectId})}">+ Tilføj opgave</a></p>
+    <p th:if="${session.employee.manager}"><a th:href="@{/subprojects/{id}/tasks/new(id=${subProject.subProjectId})}">+ Tilføj opgave</a></p>
 
     <p th:if="${#lists.isEmpty(subProject.tasks)}">Ingen opgaver endnu.</p>
 
@@ -52,7 +53,7 @@
             <th>Timer</th>
             <th>Status</th>
             <th>Delopgaver</th>
-            <th></th>
+            <th th:if="${session.employee.manager}"></th>
         </tr>
         </thead>
         <tbody>
@@ -95,17 +96,19 @@
                             </select>
                             <button type="submit">Gem</button>
                         </form>
-                        <a th:href="@{/tasks/{taskId}/subtasks/{id}/edit(taskId=${task.taskId}, id=${subTask.subTaskId})}">Rediger</a>
-                        <form th:action="@{/tasks/{taskId}/subtasks/{id}/delete(taskId=${task.taskId}, id=${subTask.subTaskId})}"
-                              method="post" style="display: inline;"
-                              onsubmit="return confirm('Er du sikker på, at du vil slette delopgaven?');">
-                            <button type="submit">Slet</button>
-                        </form>
+                        <th:block th:if="${session.employee.manager}">
+                            <a th:href="@{/tasks/{taskId}/subtasks/{id}/edit(taskId=${task.taskId}, id=${subTask.subTaskId})}">Rediger</a>
+                            <form th:action="@{/tasks/{taskId}/subtasks/{id}/delete(taskId=${task.taskId}, id=${subTask.subTaskId})}"
+                                  method="post" style="display: inline;"
+                                  onsubmit="return confirm('Er du sikker på, at du vil slette delopgaven?');">
+                                <button type="submit">Slet</button>
+                            </form>
+                        </th:block>
                     </li>
                 </ul>
-                <a th:href="@{/tasks/{id}/subtasks/new(id=${task.taskId})}">+ Tilføj delopgave</a>
+                <a th:if="${session.employee.manager}" th:href="@{/tasks/{id}/subtasks/new(id=${task.taskId})}">+ Tilføj delopgave</a>
             </td>
-            <td>
+            <td th:if="${session.employee.manager}">
                 <a th:href="@{/tasks/{id}/assignments(id=${task.taskId})}">Medarbejdere</a>
                 <a th:href="@{/tasks/{id}/edit(id=${task.taskId})}">Rediger</a>
                 <form th:action="@{/tasks/{id}/delete(id=${task.taskId})}" method="post" style="display: inline;"
