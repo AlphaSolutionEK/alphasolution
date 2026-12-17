@@ -2,9 +2,12 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Medarbejdere på opgave – Smart Project Planner</title>
 </head>
 <body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main>
 <p><a th:href="@{/projects/{id}(id=${projectId})}">← Tilbage til projektet</a></p>
 
 <h1 th:text="'Medarbejdere på: ' + ${task.name}">Medarbejdere på: Login System</h1>
@@ -20,7 +23,7 @@
 </p>
 
 <!-- Fejlbesked fra AssignmentService, fx hvis der tildeles flere timer end opgaven har -->
-<p th:if="${error}" th:text="${error}" style="color: red;">Fejlbesked</p>
+<p th:if="${error}" th:text="${error}" class="error">Fejlbesked</p>
 
 <h2>Tildelt</h2>
 <p th:if="${#lists.isEmpty(assignments)}">Ingen medarbejdere er tildelt endnu.</p>
@@ -39,8 +42,8 @@
         <td th:text="${assignment.assignedHours}">6.0</td>
         <td>
             <form th:action="@{/tasks/{taskId}/assignments/{employeeId}/delete(taskId=${task.taskId}, employeeId=${assignment.employeeId})}"
-                  method="post" style="display: inline;">
-                <button type="submit">Fjern</button>
+                  method="post" class="inline">
+                <button type="submit" class="delete">Fjern</button>
             </form>
         </td>
     </tr>
@@ -60,5 +63,6 @@
     <input type="number" id="hours" name="hours" min="0.5" step="0.5" required>
     <button type="submit">Tildel</button>
 </form>
+</main>
 </body>
 </html>
