@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Opgave – Smart Project Planner</title>
+</head>
+<body>
+<!-- Samme formular bruges til at oprette (id = 0) og redigere (id > 0) -->
+<h1 th:text="${task.taskId == 0} ? 'Opret opgave' : 'Rediger opgave'">Opret opgave</h1>
+
+<!-- Fejlbesked fra TaskService, fx forkerte datoer eller negative timer -->
+<p th:if="${error}" th:text="${error}" style="color: red;">Fejlbesked</p>
+
+<form th:action="@{/tasks/save}" th:object="${task}" method="post">
+    <!-- Skjulte felter: hvilken opgave det er, hvilket delprojekt den hører til, og dens status -->
+    <input type="hidden" th:field="*{taskId}">
+    <input type="hidden" th:field="*{subProjectId}">
+    <input type="hidden" th:field="*{status}">
+    <p>
+        <label for="name">Navn</label><br>
+        <input type="text" id="name" th:field="*{name}" required maxlength="100">
+    </p>
+    <p>
+        <label for="description">Beskrivelse</label><br>
+        <textarea id="description" th:field="*{description}" rows="3"></textarea>
+    </p>
+    <p>
+        <label for="estimatedHours">Estimerede timer</label><br>
+        <input type="number" id="estimatedHours" th:field="*{estimatedHours}" min="0" step="0.5" required>
+    </p>
+    <p>
+        <label for="startDate">Startdato</label><br>
+        <input type="date" id="startDate" th:field="*{startDate}" required>
+    </p>
+    <p>
+        <label for="endDate">Slutdato (deadline)</label><br>
+        <input type="date" id="endDate" th:field="*{endDate}" required>
+    </p>
+    <button type="submit">Gem</button>
+    <a th:href="@{/projects/{id}(id=${projectId})}">Annuller</a>
+</form>
+</body>
+</html>

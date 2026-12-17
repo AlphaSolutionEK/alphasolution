@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${project.name} + ' – Smart Project Planner'">Projekt – Smart Project Planner</title>
+</head>
+<body>
+<p><a th:href="@{/}">← Alle projekter</a></p>
+
+<h1 th:text="${project.name}">Webshop</h1>
+<p th:text="${project.description}">Beskrivelse</p>
+<p>
+    <span th:text="${project.startDate} + ' til ' + ${project.endDate}">2026-12-01 til 2026-12-16</span> ·
+    <span th:text="${project.status.displayName}">I gang</span> ·
+    <span th:text="${project.totalHours} + ' timer i alt, ' + ${project.remainingHours} + ' tilbage'">38 timer i alt, 30 tilbage</span>
+</p>
+<div>
+    <a th:href="@{/projects/{id}/edit(id=${project.projectId})}">Rediger projekt</a>
+    <!-- Sletning sker med POST, og browseren spørger først om man er sikker -->
+    <form th:action="@{/projects/{id}/delete(id=${project.projectId})}" method="post" style="display: inline;"
+          onsubmit="return confirm('Er du sikker? Hele projektet med delprojekter og opgaver bliver slettet.');">
+        <button type="submit">Slet projekt</button>
+    </form>
+</div>
+
+<p><a th:href="@{/projects/{id}/subprojects/new(id=${project.projectId})}">+ Tilføj delprojekt</a></p>
+
+<p th:if="${#lists.isEmpty(project.subProjects)}">Projektet har ingen delprojekter endnu.</p>
+
+<!-- Ét afsnit for hvert delprojekt, med en tabel over dets opgaver -->
+<div th:each="subProject : ${project.subProjects}">
+    <h2 th:text="${subProject.name} + ' (' + ${subProject.totalHours} + ' timer)'">Backend (26 timer)</h2>
+    <p th:text="${subProject.startDate} + ' til ' + ${subProject.endDate}">2026-12-01 til 2026-12-10</p>
+    <div>
+        <a th:href="@{/subprojects/{id}/edit(id=${subProject.subProjectId})}">Rediger delprojekt</a>
+        <form th:action="@{/subprojects/{id}/delete(id=${subProject.subProjectId})}" method="post" style="display: inline;"
+              onsubmit="return confirm('Er du sikker? Delprojektet og alle dets opgaver bliver slettet.');">
+            <button type="submit">Slet delprojekt</button>
+        </form>
+    </div>
+
+    <p><a th:href="@{/subprojects/{id}/tasks/new(id=${subProject.subProjectId})}">+ Tilføj opgave</a></p>
+
+    <p th:if="${#lists.isEmpty(subProject.tasks)}">Ingen opgaver endnu.</p>
+
+    <table th:unless="${#lists.isEmpty(subProject.tasks)}">
+        <thead>
+        <tr>
+            <th>Opgave</th>
+            <th>Start</th>
+            <th>Slut</th>
+            <th>Timer</th>
+            <th>Status</th>
+            <th>Delopgaver</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${subProject.tasks}">
+            <td th:text="${task.name}">Login System</td>
+            <td th:text="${task.startDate}">2026-12-01</td>
+            <td th:text="${task.endDate}">2026-12-05</td>
+            <td>
+                <span th:text="${task.totalHours}">10</span>
+                <!-- Har opgaven delopgaver, er timerne summen af dem (ikke opgavens eget estimat) -->
+                <br th:if="${task.hasSubTasks()}">
+                <small th:if="${task.hasSubTasks()}">(sum af delopgaver)</small>
+            </td>
+            <td th:text="${task.status.displayName}">I gang</td>
+            <td>
+                <ul th:unless="${#lists.isEmpty(task.subTasks)}">
+                    <li th:each="subTask : ${task.subTasks}">
+                        <span th:text="${subTask.name} + ' (' + ${subTask.estimatedHours} + ' timer, ' + ${subTask.status.displayName} + ')'">
+                            Create Controller (3 timer, Færdig)
+                        </span>
+                        <form th:action="@{/tasks/{taskId}/subtasks/{id}/delete(taskId=${task.taskId}, id=${subTask.subTaskId})}"
+                              method="post" style="display: inline;"
+                              onsubmit="return confirm('Er du sikker på, at du vil slette delopgaven?');">
+                            <button type="submit">Slet</button>
+                        </form>
+                    </li>
+                </ul>
+                <a th:href="@{/tasks/{id}/subtasks/new(id=${task.taskId})}">+ Tilføj delopgave</a>
+            </td>
+            <td>
+                <a th:href="@{/tasks/{id}/edit(id=${task.taskId})}">Rediger</a>
+                <form th:action="@{/tasks/{id}/delete(id=${task.taskId})}" method="post" style="display: inline;"
+                      onsubmit="return confirm('Er du sikker? Opgaven og dens delopgaver bliver slettet.');">
+                    <button type="submit">Slet</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
