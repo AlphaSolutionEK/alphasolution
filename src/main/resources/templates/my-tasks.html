@@ -29,7 +29,10 @@
         <td><a th:href="@{/projects/{id}(id=${employeeTask.projectId})}"
                th:text="${employeeTask.projectName}">Webshop</a></td>
         <td th:text="${employeeTask.task.startDate}">2026-12-01</td>
-        <td th:text="${employeeTask.task.endDate}">2026-12-05</td>
+        <td>
+            <span th:text="${employeeTask.task.endDate}">2026-12-05</span>
+            <strong th:if="${employeeTask.task.isOverdue(today)}" style="color: red;"><br>Forsinket</strong>
+        </td>
         <td th:text="${employeeTask.assignedHours}">4.0</td>
         <td>
             <!-- US 15: Medarbejderen kan selv opdatere status. returnTo sender en tilbage til denne side. -->
