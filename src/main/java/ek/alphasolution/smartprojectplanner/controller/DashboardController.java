@@ -14,7 +14,7 @@ import java.util.Map;
 
 /**
  * Håndterer dashboardet, med dagligt timebehov for hvert projekt.
- * gg
+ * ggg
  */
 @Controller
 public class DashboardController {
